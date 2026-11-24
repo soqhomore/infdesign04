@@ -1,0 +1,6 @@
+{
+  "source": "firecrawl_interact_returned_output",
+  "success": true,
+  "stdout": "{\"run_id\": \"zerogpt-27813981\", \"image_id\": \"27813981\", \"detector\": \"zerogpt\", \"page_url\": \"https://www.zerogpt.com/ai-image-detector\", \"observed_at\": \"2026-11-23T22:08:33.319177+00:00\", \"input_sha256\": \"e94749daeb308b15a9feaa90bd3cbcd8559b2b6dfa30755894d068377c15ef8d\", \"preview_sha256\": \"e94749daeb308b15a9feaa90bd3cbcd8559b2b6dfa30755894d068377c15ef8d\", \"input_bytes\": 30850, \"raw_score_label\": \"AI Likelihood\", \"raw_score\": \"3%\", \"raw_ai_likelihood\": \"3%\", \"raw_confidence\": \"Low\", \"raw_classification\": \"Real\", \"raw_verdict\": \"This image is likely real\", \"raw_badge\": \"97% REAL\", \"model_version\": null, \"status\": \"completed\", \"evidence_type\": \"visible_ui_and_preview_hash\"}\n",
+  "stderr": ""
+}

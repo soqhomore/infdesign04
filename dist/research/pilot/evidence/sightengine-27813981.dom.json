@@ -1,0 +1,27 @@
+{
+  "run_id": "sightengine-27813981",
+  "image_id": "27813981",
+  "detector": "sightengine",
+  "page_url": "https://sightengine.com/detect-ai-generated-images",
+  "observed_at": "2026-11-23T22:17:02.436655+00:00",
+  "input_sha256": "e94749daeb308b15a9feaa90bd3cbcd8559b2b6dfa30755894d068377c15ef8d",
+  "preview_sha256": "e94749daeb308b15a9feaa90bd3cbcd8559b2b6dfa30755894d068377c15ef8d",
+  "input_bytes": 30850,
+  "raw_score_label": "GenAI",
+  "raw_score": "0%",
+  "raw_ai_likelihood": "0%",
+  "raw_face_manipulation": "0%",
+  "raw_combined_score": "0%",
+  "raw_verdict": "Not likely to be AI-generated or Deepfake",
+  "raw_dom_text": "Click to try a file, pasteCtrl+V or drop it anywhere\nNot likely to be AI-generated or Deepfake\n0%\nGenAI\n0%\nFace manipulation\n0%\nDiffusion \nOther\n0%\nZ-Image\n0%\nWan\n0%\nVidu\n0%\nStable Diffusion\n0%\nSeedream\n0%\nReve\n0%\nRecraft\n0%\nQwen\n0%\nMidJourney\n0%\nMAI-Image\n0%\nKrea\n0%\nImagen / Nano Banana\n0%\nKling\n0%\nIdeogram\n0%\nHunyuan\n0%\nHiggsfield\n0%\nHiDream\n0%\nGrok\n0%\nGPT\n0%\nFlux\n0%\nFirefly\n0%\nDall-E\n0%\nCosmos\n0%\nGAN \nStyleGAN\n0%\nOther \nFace manipulation\n0%",
+  "input_files": [
+    {
+      "name": "27813981-hide-the-pain-harold.jpg",
+      "size": 30850
+    }
+  ],
+  "score_is_display_rounded": true,
+  "status": "completed",
+  "model_version": null,
+  "evidence_type": "visible_ui_and_preview_hash"
+}

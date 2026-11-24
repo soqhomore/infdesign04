@@ -1,0 +1,6 @@
+{
+  "source": "firecrawl_interact_returned_output",
+  "success": true,
+  "stdout": "{\"run_id\": \"zerogpt-archive-trump-2017\", \"image_id\": \"archive-trump-2017\", \"detector\": \"zerogpt\", \"page_url\": \"https://www.zerogpt.com/ai-image-detector\", \"observed_at\": \"2026-11-23T22:03:35.981509+00:00\", \"input_sha256\": \"92cc69b15ff67b52e83fdb6055a6d69dba4f65d8a8a04faebd7685013f96db66\", \"preview_sha256\": \"92cc69b15ff67b52e83fdb6055a6d69dba4f65d8a8a04faebd7685013f96db66\", \"input_bytes\": 467990, \"raw_ai_likelihood\": \"3%\", \"raw_confidence\": \"Low\", \"raw_classification\": \"Real\", \"raw_verdict\": \"This image is likely real\", \"raw_badge\": \"97% REAL\", \"model_version\": null, \"status\": \"completed\", \"evidence_type\": \"visible_ui_and_preview_hash\", \"attempt_note\": \"최초 도구 호출이 응답 오류로 끝난 뒤 같은 세션에서 결과를 복구했다. 재업로드하지 않았다.\"}\n",
+  "stderr": ""
+}

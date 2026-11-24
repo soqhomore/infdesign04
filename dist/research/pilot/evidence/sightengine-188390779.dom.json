@@ -1,0 +1,10 @@
+{
+  "run_id": "sightengine-188390779",
+  "image_id": "188390779",
+  "detector": "sightengine",
+  "observed_at": "2026-11-23T22:17:53.875206+00:00",
+  "input_sha256": "715798139c5deb743ab3e3a24f477e4c97fd5184ea43648a3d1fffb7b193ce07",
+  "status": "usage_limit",
+  "raw_error": "Free limit reached / Keep detecting — sign up free",
+  "model_version": null
+}

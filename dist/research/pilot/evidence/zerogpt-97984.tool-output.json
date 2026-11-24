@@ -1,0 +1,6 @@
+{
+  "source": "firecrawl_interact_returned_output",
+  "success": true,
+  "stdout": "{\"run_id\": \"zerogpt-97984\", \"image_id\": \"97984\", \"detector\": \"zerogpt\", \"page_url\": \"https://www.zerogpt.com/ai-image-detector\", \"observed_at\": \"2026-11-23T22:08:12.716424+00:00\", \"input_sha256\": \"e49921d81a803159d4720ab9f94a6d025890395bdd9e348bf48e4592599957c4\", \"preview_sha256\": \"e49921d81a803159d4720ab9f94a6d025890395bdd9e348bf48e4592599957c4\", \"input_bytes\": 28992, \"raw_score_label\": \"Digitally Edited Likelihood\", \"raw_score\": \"3%\", \"raw_ai_likelihood\": null, \"raw_confidence\": \"Low\", \"raw_classification\": \"Digitally Edited\", \"raw_verdict\": \"This image is likely digitally edited\", \"raw_badge\": \"97% REAL\", \"model_version\": null, \"status\": \"completed\", \"evidence_type\": \"visible_ui_and_preview_hash\"}\n",
+  "stderr": ""
+}

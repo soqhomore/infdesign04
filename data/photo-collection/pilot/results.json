@@ -1,0 +1,729 @@
+{
+  "schema_version": 2,
+  "collected_on": "2026-11-24",
+  "protocol_path": "protocol.json",
+  "detectors": [
+    {
+      "id": "zerogpt",
+      "url": "https://www.zerogpt.com/ai-image-detector",
+      "run_mode": "public_web_file_upload",
+      "model_version": null,
+      "completed_results": 6,
+      "unsuccessful_outcomes": 2
+    },
+    {
+      "id": "sightengine",
+      "url": "https://sightengine.com/detect-ai-generated-images",
+      "run_mode": "public_web_file_upload",
+      "model_version": null,
+      "completed_results": 7,
+      "unsuccessful_outcomes": 1,
+      "stop_reason": "public_demo_free_limit_reached"
+    }
+  ],
+  "summary": {
+    "preselected_inputs": 8,
+    "planned_image_detector_pairs": 16,
+    "outcome_records": 16,
+    "completed_results": 13,
+    "unsuccessful_outcomes": 3,
+    "inputs_with_any_completed_result": 8,
+    "inputs_with_both_detector_results": 5,
+    "independently_executed_detectors": [
+      "zerogpt",
+      "sightengine"
+    ],
+    "excluded_loading_captures": 2,
+    "accuracy_or_false_positive_rate_computed": false,
+    "count_definition": "각 파일과 검사기의 조합별 최종 관측을 1건으로 센다. 로딩 상태 재관측과 복구·재제출은 독립 표본이나 새로운 성공 결과로 중복 집계하지 않는다."
+  },
+  "interpretation_limits": [
+    "서로 다른 점수 라벨을 합치거나 검사기 간 점수를 평균내지 않는다.",
+    "원촬영 경위를 확인한 사진도 재유통 파일의 편집 이력을 모두 입증한 것은 아니다.",
+    "AI 생성 대조군과 대표성 있는 표본이 없어 전체 정확도와 오탐률을 계산하지 않았다.",
+    "제공받은 트럼프 96% 화면과 이번 3% 결과는 같은 입력 파일·모델 버전·검사 시점이라는 증거가 없어 탐지기의 모순이나 성능 변화로 단정하지 않는다.",
+    "화면의 Low confidence 문구는 원문으로 보존했으며 정확도나 신뢰구간으로 해석하지 않았다.",
+    "점수를 얻지 못한 세 조합은 null로 보존한다. 실패·한도 화면과 분석 중 숨겨진 숫자를 0% 결과로 취급하지 않는다.",
+    "Sightengine의 0%는 공개 데모의 반올림 표시이며 <10%는 상한 구간이다. 둘을 정밀 확률이나 같은 값으로 바꾸지 않는다.",
+    "공개 웹 UI의 관측으로, 내부 요청 수·정밀 API 응답·모델 버전·판정 임계값은 확인하지 못했다.",
+    "ZeroGPT 6건의 반환 UI 필드는 보존했지만 해당 원격 세션의 PNG와 전체 DOM은 접근 오류로 로컬 회수하지 못했다. Sightengine은 7개 완료 화면과 1개 한도 화면의 PNG·DOM을 로컬에 보존했다."
+  ],
+  "runs": [
+    {
+      "run_id": "zerogpt-archive-trump-2017",
+      "image_id": "archive-trump-2017",
+      "detector": "zerogpt",
+      "page_url": "https://www.zerogpt.com/ai-image-detector",
+      "observed_at": "2026-11-23T22:03:35.981509+00:00",
+      "input_sha256": "92cc69b15ff67b52e83fdb6055a6d69dba4f65d8a8a04faebd7685013f96db66",
+      "preview_sha256": "92cc69b15ff67b52e83fdb6055a6d69dba4f65d8a8a04faebd7685013f96db66",
+      "input_bytes": 467990,
+      "raw_ai_likelihood": "3%",
+      "raw_confidence": "Low",
+      "raw_classification": "Real",
+      "raw_verdict": "This image is likely real",
+      "raw_badge": "97% REAL",
+      "model_version": null,
+      "status": "completed",
+      "evidence_type": "visible_ui_and_preview_hash",
+      "attempt_note": "최초 도구 호출이 응답 오류로 끝난 뒤 같은 세션에서 결과를 복구했다. 재업로드하지 않았다.",
+      "raw_score_label": "AI Likelihood",
+      "raw_score": "3%",
+      "score_value": 0.03,
+      "score_semantics_ko": "사이트가 표시한 지표값이며 독립적으로 보정된 확률로 해석하지 않는다.",
+      "evidence": {
+        "tool_stdout_path": "evidence/zerogpt-archive-trump-2017.tool-output.json",
+        "screenshot_status": "saved_in_remote_session_not_retrieved_locally",
+        "raw_dom_file_status": "saved_in_remote_session_not_retrieved_locally",
+        "limitation": "원격 세션이 HTTP 502 오류로 접근되지 않아 저장했던 PNG·DOM 파일은 로컬로 가져오지 못했다. 반환받은 실제 UI 필드와 미리보기 해시 기록을 보존했다."
+      },
+      "raw_face_manipulation": null,
+      "raw_combined_score": null,
+      "score_representation": "displayed_percent",
+      "input_local_path": "../images/archive-trump-2017.jpg",
+      "input_dimensions": {
+        "width": 808,
+        "height": 1024
+      },
+      "transformation": "none_downloaded_bytes_preserved"
+    },
+    {
+      "run_id": "zerogpt-archive-einstein-1947",
+      "image_id": "archive-einstein-1947",
+      "detector": "zerogpt",
+      "page_url": "https://www.zerogpt.com/ai-image-detector",
+      "observed_at": "2026-11-23T22:05:02.695440+00:00",
+      "input_sha256": "833f19a48ad579980ee262d46fb2aa42e048cc0f965ded7b43e5c09321a2b0f1",
+      "preview_sha256": "833f19a48ad579980ee262d46fb2aa42e048cc0f965ded7b43e5c09321a2b0f1",
+      "input_bytes": 342098,
+      "raw_ai_likelihood": "2%",
+      "raw_confidence": "Low",
+      "raw_classification": "Real",
+      "raw_verdict": "This image is likely real",
+      "raw_badge": "98% REAL",
+      "model_version": null,
+      "status": "completed",
+      "evidence_type": "visible_ui_and_preview_hash",
+      "raw_score_label": "AI Likelihood",
+      "raw_score": "2%",
+      "score_value": 0.02,
+      "score_semantics_ko": "사이트가 표시한 지표값이며 독립적으로 보정된 확률로 해석하지 않는다.",
+      "evidence": {
+        "tool_stdout_path": "evidence/zerogpt-archive-einstein-1947.tool-output.json",
+        "screenshot_status": "saved_in_remote_session_not_retrieved_locally",
+        "raw_dom_file_status": "saved_in_remote_session_not_retrieved_locally",
+        "limitation": "원격 세션이 HTTP 502 오류로 접근되지 않아 저장했던 PNG·DOM 파일은 로컬로 가져오지 못했다. 반환받은 실제 UI 필드와 미리보기 해시 기록을 보존했다."
+      },
+      "raw_face_manipulation": null,
+      "raw_combined_score": null,
+      "score_representation": "displayed_percent",
+      "input_local_path": "../images/archive-einstein-1947.jpg",
+      "input_dimensions": {
+        "width": 827,
+        "height": 1024
+      },
+      "transformation": "none_downloaded_bytes_preserved"
+    },
+    {
+      "run_id": "zerogpt-archive-dali-1948",
+      "image_id": "archive-dali-1948",
+      "detector": "zerogpt",
+      "page_url": "https://www.zerogpt.com/ai-image-detector",
+      "observed_at": "2026-11-23T22:06:29.486379+00:00",
+      "input_sha256": "f9e406efd9273821ac9652c94c10021568537c83dc13a671f6965e15afa793f0",
+      "status": "blocked_content_plan",
+      "raw_error": "Your image could not be processed because it contains content that is restricted on your current plan(i). Please revise your image or upgrade your plan to continue.",
+      "raw_ai_likelihood": null,
+      "raw_classification": null,
+      "model_version": null,
+      "evidence_type": "visible_ui_error_after_verified_file_upload",
+      "score_value": null,
+      "evidence": {
+        "tool_stdout_path": "evidence/zerogpt-archive-dali-1948.tool-output.json",
+        "screenshot_status": "saved_in_remote_session_not_retrieved_locally",
+        "raw_dom_file_status": "saved_in_remote_session_not_retrieved_locally",
+        "limitation": "원격 세션이 HTTP 502 오류로 접근되지 않아 저장했던 PNG·DOM 파일은 로컬로 가져오지 못했다. 반환받은 실제 UI 필드와 미리보기 해시 기록을 보존했다."
+      },
+      "raw_score_label": null,
+      "raw_score": null,
+      "raw_face_manipulation": null,
+      "raw_combined_score": null,
+      "score_representation": null,
+      "input_local_path": "../images/archive-dali-1948.jpg",
+      "input_bytes": 253961,
+      "input_dimensions": {
+        "width": 1024,
+        "height": 838
+      },
+      "transformation": "none_downloaded_bytes_preserved"
+    },
+    {
+      "run_id": "zerogpt-archive-socks-podium",
+      "image_id": "archive-socks-podium",
+      "detector": "zerogpt",
+      "page_url": "https://www.zerogpt.com/ai-image-detector",
+      "observed_at": "2026-11-23T22:07:42.745881+00:00",
+      "input_sha256": "73ee4ca3ee1b58423073c989a324ea970bdacae6a0f94aa9d48a6928d1800136",
+      "status": "no_result_observed",
+      "raw_ai_likelihood": null,
+      "raw_classification": null,
+      "model_version": null,
+      "attempt_note": "업로드 단계의 도구 실행이 시간 초과했고, 복구 시 업로드 초기 화면이었다. 점수 수신을 확인하지 못했다.",
+      "score_value": null,
+      "evidence": {
+        "tool_stdout_path": "evidence/zerogpt-archive-socks-podium.tool-output.json",
+        "screenshot_status": "saved_in_remote_session_not_retrieved_locally",
+        "raw_dom_file_status": "saved_in_remote_session_not_retrieved_locally",
+        "limitation": "원격 세션이 HTTP 502 오류로 접근되지 않아 저장했던 PNG·DOM 파일은 로컬로 가져오지 못했다. 반환받은 실제 UI 필드와 미리보기 해시 기록을 보존했다."
+      },
+      "raw_score_label": null,
+      "raw_score": null,
+      "raw_face_manipulation": null,
+      "raw_combined_score": null,
+      "score_representation": null,
+      "input_local_path": "../images/archive-socks-podium.jpg",
+      "input_bytes": 1828674,
+      "input_dimensions": {
+        "width": 4488,
+        "height": 2976
+      },
+      "transformation": "none_downloaded_bytes_preserved"
+    },
+    {
+      "run_id": "zerogpt-97984",
+      "image_id": "97984",
+      "detector": "zerogpt",
+      "page_url": "https://www.zerogpt.com/ai-image-detector",
+      "observed_at": "2026-11-23T22:08:12.716424+00:00",
+      "input_sha256": "e49921d81a803159d4720ab9f94a6d025890395bdd9e348bf48e4592599957c4",
+      "preview_sha256": "e49921d81a803159d4720ab9f94a6d025890395bdd9e348bf48e4592599957c4",
+      "input_bytes": 28992,
+      "raw_score_label": "Digitally Edited Likelihood",
+      "raw_score": "3%",
+      "raw_ai_likelihood": null,
+      "raw_confidence": "Low",
+      "raw_classification": "Digitally Edited",
+      "raw_verdict": "This image is likely digitally edited",
+      "raw_badge": "97% REAL",
+      "model_version": null,
+      "status": "completed",
+      "evidence_type": "visible_ui_and_preview_hash",
+      "score_value": 0.03,
+      "score_semantics_ko": "사이트가 표시한 지표값이며 독립적으로 보정된 확률로 해석하지 않는다.",
+      "evidence": {
+        "tool_stdout_path": "evidence/zerogpt-97984.tool-output.json",
+        "screenshot_status": "saved_in_remote_session_not_retrieved_locally",
+        "raw_dom_file_status": "saved_in_remote_session_not_retrieved_locally",
+        "limitation": "원격 세션이 HTTP 502 오류로 접근되지 않아 저장했던 PNG·DOM 파일은 로컬로 가져오지 못했다. 반환받은 실제 UI 필드와 미리보기 해시 기록을 보존했다."
+      },
+      "raw_face_manipulation": null,
+      "raw_combined_score": null,
+      "score_representation": "displayed_percent",
+      "input_local_path": "../images/97984-disaster-girl.jpg",
+      "input_dimensions": {
+        "width": 500,
+        "height": 375
+      },
+      "transformation": "none_downloaded_bytes_preserved"
+    },
+    {
+      "run_id": "zerogpt-27813981",
+      "image_id": "27813981",
+      "detector": "zerogpt",
+      "page_url": "https://www.zerogpt.com/ai-image-detector",
+      "observed_at": "2026-11-23T22:08:33.319177+00:00",
+      "input_sha256": "e94749daeb308b15a9feaa90bd3cbcd8559b2b6dfa30755894d068377c15ef8d",
+      "preview_sha256": "e94749daeb308b15a9feaa90bd3cbcd8559b2b6dfa30755894d068377c15ef8d",
+      "input_bytes": 30850,
+      "raw_score_label": "AI Likelihood",
+      "raw_score": "3%",
+      "raw_ai_likelihood": "3%",
+      "raw_confidence": "Low",
+      "raw_classification": "Real",
+      "raw_verdict": "This image is likely real",
+      "raw_badge": "97% REAL",
+      "model_version": null,
+      "status": "completed",
+      "evidence_type": "visible_ui_and_preview_hash",
+      "score_value": 0.03,
+      "score_semantics_ko": "사이트가 표시한 지표값이며 독립적으로 보정된 확률로 해석하지 않는다.",
+      "evidence": {
+        "tool_stdout_path": "evidence/zerogpt-27813981.tool-output.json",
+        "screenshot_status": "saved_in_remote_session_not_retrieved_locally",
+        "raw_dom_file_status": "saved_in_remote_session_not_retrieved_locally",
+        "limitation": "원격 세션이 HTTP 502 오류로 접근되지 않아 저장했던 PNG·DOM 파일은 로컬로 가져오지 못했다. 반환받은 실제 UI 필드와 미리보기 해시 기록을 보존했다."
+      },
+      "raw_face_manipulation": null,
+      "raw_combined_score": null,
+      "score_representation": "displayed_percent",
+      "input_local_path": "../images/27813981-hide-the-pain-harold.jpg",
+      "input_dimensions": {
+        "width": 480,
+        "height": 601
+      },
+      "transformation": "none_downloaded_bytes_preserved"
+    },
+    {
+      "run_id": "zerogpt-259237855",
+      "image_id": "259237855",
+      "detector": "zerogpt",
+      "page_url": "https://www.zerogpt.com/ai-image-detector",
+      "observed_at": "2026-11-23T22:08:39.542687+00:00",
+      "input_sha256": "079ac1e86c4d8fdf44a4ad50bb21950ba20c7f597c3e00492b9f4d54307f7c5a",
+      "preview_sha256": "079ac1e86c4d8fdf44a4ad50bb21950ba20c7f597c3e00492b9f4d54307f7c5a",
+      "input_bytes": 192574,
+      "raw_score_label": "AI Likelihood",
+      "raw_score": "19%",
+      "raw_ai_likelihood": "19%",
+      "raw_confidence": "Low",
+      "raw_classification": "Real",
+      "raw_verdict": "This image is likely real",
+      "raw_badge": "81% REAL",
+      "model_version": null,
+      "status": "completed",
+      "evidence_type": "visible_ui_and_preview_hash",
+      "score_value": 0.19,
+      "score_semantics_ko": "사이트가 표시한 지표값이며 독립적으로 보정된 확률로 해석하지 않는다.",
+      "evidence": {
+        "tool_stdout_path": "evidence/zerogpt-259237855.tool-output.json",
+        "screenshot_status": "saved_in_remote_session_not_retrieved_locally",
+        "raw_dom_file_status": "saved_in_remote_session_not_retrieved_locally",
+        "limitation": "원격 세션이 HTTP 502 오류로 접근되지 않아 저장했던 PNG·DOM 파일은 로컬로 가져오지 못했다. 반환받은 실제 UI 필드와 미리보기 해시 기록을 보존했다."
+      },
+      "raw_face_manipulation": null,
+      "raw_combined_score": null,
+      "score_representation": "displayed_percent",
+      "input_local_path": "../images/259237855-laughing-leo.png",
+      "input_dimensions": {
+        "width": 470,
+        "height": 470
+      },
+      "transformation": "none_downloaded_bytes_preserved"
+    },
+    {
+      "run_id": "zerogpt-188390779",
+      "image_id": "188390779",
+      "detector": "zerogpt",
+      "page_url": "https://www.zerogpt.com/ai-image-detector",
+      "observed_at": "2026-11-23T22:08:45.085784+00:00",
+      "input_sha256": "715798139c5deb743ab3e3a24f477e4c97fd5184ea43648a3d1fffb7b193ce07",
+      "preview_sha256": "715798139c5deb743ab3e3a24f477e4c97fd5184ea43648a3d1fffb7b193ce07",
+      "input_bytes": 32637,
+      "raw_score_label": "AI Likelihood",
+      "raw_score": "6%",
+      "raw_ai_likelihood": "6%",
+      "raw_confidence": "Low",
+      "raw_classification": "Real",
+      "raw_verdict": "This image is likely real",
+      "raw_badge": "94% REAL",
+      "model_version": null,
+      "status": "completed",
+      "evidence_type": "visible_ui_and_preview_hash",
+      "score_value": 0.06,
+      "score_semantics_ko": "사이트가 표시한 지표값이며 독립적으로 보정된 확률로 해석하지 않는다.",
+      "evidence": {
+        "tool_stdout_path": "evidence/zerogpt-188390779.tool-output.json",
+        "screenshot_status": "saved_in_remote_session_not_retrieved_locally",
+        "raw_dom_file_status": "saved_in_remote_session_not_retrieved_locally",
+        "limitation": "원격 세션이 HTTP 502 오류로 접근되지 않아 저장했던 PNG·DOM 파일은 로컬로 가져오지 못했다. 반환받은 실제 UI 필드와 미리보기 해시 기록을 보존했다."
+      },
+      "raw_face_manipulation": null,
+      "raw_combined_score": null,
+      "score_representation": "displayed_percent",
+      "input_local_path": "../images/188390779-woman-yelling-at-cat.jpg",
+      "input_dimensions": {
+        "width": 680,
+        "height": 438
+      },
+      "transformation": "none_downloaded_bytes_preserved"
+    },
+    {
+      "run_id": "sightengine-archive-trump-2017",
+      "image_id": "archive-trump-2017",
+      "detector": "sightengine",
+      "observed_at": "2026-11-23T22:11:22.703498+00:00",
+      "input_sha256": "92cc69b15ff67b52e83fdb6055a6d69dba4f65d8a8a04faebd7685013f96db66",
+      "preview_sha256": "92cc69b15ff67b52e83fdb6055a6d69dba4f65d8a8a04faebd7685013f96db66",
+      "input_bytes": 467990,
+      "raw_genai": "0%",
+      "raw_face_manipulation": "1%",
+      "raw_verdict": "Not likely to be AI-generated or Deepfake",
+      "status": "completed",
+      "model_version": null,
+      "score_is_display_rounded": true,
+      "raw_dom_text": "Detect AI-generated images.\nDeepfake Detection\nIdentify face swaps and AI manipulation.\nAI Video Detection\nSpot AI-generated video content.\nAI Voice Detection\nNEW\nDetect AI-generated speech.\nAI Music Detection\nDetect AI-generated music.\n🔍\nVISUAL SEARCH\nImage & Video Search\nFind duplicates and similar content.\n🧑\nPEOPLE & IDENTITY\nProfile image validation\nValidate images based on face visibility, quality, filters and more.\nAge group estimation\nImplement age group verifications.\nFace Liveness Detection\nNEW\nDetect spoofing attempts and presentation attacks.\n📊\nIMAGE ANALYSIS & OCR\nOCR\nExtract text from images and videos at scale.\nImage Quality\nAssess technical and aesthetical quality.\nExplore all models & documentation\nGet API Keys\nDemoPricingResources\n📘\nLEARN\nKnowledge Center\nNews, research and guides\nAPI Documentation\nLearn to use the API and discover all features\nFAQ\nAnswers to common questions on the API and plans.\n🧰\nFREE TOOLS\nC2PA Checker\nVerify Content Credentials. Your image stays in your browser.\nEXIF & Metadata Viewer\nInspect hidden image metadata. Your image stays in your browser.\nAI or Not game\nCan you tell real images, videos and music from AI?\nAbout us\nGet API Keys\nLoginSIGN UP\nDetect AI-generated images\nClick to try a file, pasteCtrl+V or drop it anywhere\nNot likely to be AI-generated or Deepfake\n1%\nGenAI\n0%\nFace manipulation\n1%\nDiffusion \nOther\n0%\nZ-Image\n0%\nWan\n0%\nVidu\n0%\nStable Diffusion\n0%\nSeedream\n0%\nReve\n0%\nRecraft\n0%\nQwen\n0%\nMidJourney\n0%\nMAI-Image\n0%\nKrea\n0%\nImagen / Nano Banana\n0%\nKling\n0%\nIdeogram\n0%\nHunyuan\n0%\nHiggsfield\n0%\nHiDream\n0%\nGrok\n0%\nGPT\n0%\nFlux\n0%\nFirefly\n0%\nDall-E\n0%\nCosmos\n0%\nGAN \nStyleGAN\n0%\nOther \nFace manipulation\n1%\n",
+      "input_files": [
+        {
+          "name": "trump-2017.jpg",
+          "size": 467990
+        }
+      ],
+      "raw_score_label": "GenAI",
+      "raw_score": "0%",
+      "raw_ai_likelihood": "0%",
+      "score_representation": "displayed_rounded_percent",
+      "score_value": 0.0,
+      "raw_warning": null,
+      "score_semantics_ko": "공개 데모 화면의 GenAI 지표. Face manipulation 및 종합 지표와 별도로 보존한다. 표시된 0%는 정밀 API 값이 아니며 AI 미사용의 증명이 아니다.",
+      "evidence": {
+        "dom_path": "evidence/sightengine-archive-trump-2017.dom.json",
+        "screenshot_path": "evidence/sightengine-archive-trump-2017.png",
+        "screenshot_sha256": "8d08bc99f222cbc5e7177f0e71b38c4f7553967cfb1e28af4f30387930ab181f",
+        "screenshot_bytes": 305693,
+        "screenshot_status": "retrieved_locally"
+      },
+      "input_local_path": "../images/archive-trump-2017.jpg",
+      "input_dimensions": {
+        "width": 808,
+        "height": 1024
+      },
+      "transformation": "none_downloaded_bytes_preserved",
+      "raw_combined_score": "1%",
+      "page_url": "https://sightengine.com/detect-ai-generated-images",
+      "evidence_type": "visible_ui_and_preview_hash",
+      "normalization_note": "초기 반환 필드에 없던 종합 표시 1%를 보존한 DOM 원문과 PNG에서 확인해 별도 필드로 옮겼다."
+    },
+    {
+      "run_id": "sightengine-archive-einstein-1947",
+      "image_id": "archive-einstein-1947",
+      "detector": "sightengine",
+      "page_url": "https://sightengine.com/detect-ai-generated-images",
+      "observed_at": "2026-11-23T22:12:52.790713+00:00",
+      "input_sha256": "833f19a48ad579980ee262d46fb2aa42e048cc0f965ded7b43e5c09321a2b0f1",
+      "preview_sha256": "833f19a48ad579980ee262d46fb2aa42e048cc0f965ded7b43e5c09321a2b0f1",
+      "input_bytes": 342098,
+      "raw_score_label": "GenAI",
+      "raw_score": "0%",
+      "raw_ai_likelihood": "0%",
+      "raw_face_manipulation": "0%",
+      "raw_combined_score": "0%",
+      "raw_verdict": "Not likely to be AI-generated or Deepfake",
+      "raw_dom_text": "Click to try a file, pasteCtrl+V or drop it anywhere\nNot likely to be AI-generated or Deepfake\n0%\nGenAI\n0%\nFace manipulation\n0%\nDiffusion \nOther\n0%\nZ-Image\n0%\nWan\n0%\nVidu\n0%\nStable Diffusion\n0%\nSeedream\n0%\nReve\n0%\nRecraft\n0%\nQwen\n0%\nMidJourney\n0%\nMAI-Image\n0%\nKrea\n0%\nImagen / Nano Banana\n0%\nKling\n0%\nIdeogram\n0%\nHunyuan\n0%\nHiggsfield\n0%\nHiDream\n0%\nGrok\n0%\nGPT\n0%\nFlux\n0%\nFirefly\n0%\nDall-E\n0%\nCosmos\n0%\nGAN \nStyleGAN\n0%\nOther \nFace manipulation\n0%",
+      "input_files": [
+        {
+          "name": "archive-einstein-1947.jpg",
+          "size": 342098
+        }
+      ],
+      "score_is_display_rounded": true,
+      "status": "completed",
+      "model_version": null,
+      "evidence_type": "visible_ui_and_preview_hash",
+      "score_representation": "displayed_rounded_percent",
+      "score_value": 0.0,
+      "raw_warning": null,
+      "score_semantics_ko": "공개 데모 화면의 GenAI 지표. Face manipulation 및 종합 지표와 별도로 보존한다. 표시된 0%는 정밀 API 값이 아니며 AI 미사용의 증명이 아니다.",
+      "evidence": {
+        "dom_path": "evidence/sightengine-archive-einstein-1947.dom.json",
+        "screenshot_path": "evidence/sightengine-archive-einstein-1947.png",
+        "screenshot_sha256": "63e13de05006163b8109495bdd90e63b13f1960ad318c4b3ac43064a9cebed4c",
+        "screenshot_bytes": 269834,
+        "screenshot_status": "retrieved_locally"
+      },
+      "input_local_path": "../images/archive-einstein-1947.jpg",
+      "input_dimensions": {
+        "width": 827,
+        "height": 1024
+      },
+      "transformation": "none_downloaded_bytes_preserved"
+    },
+    {
+      "run_id": "sightengine-archive-dali-1948",
+      "image_id": "archive-dali-1948",
+      "detector": "sightengine",
+      "page_url": "https://sightengine.com/detect-ai-generated-images",
+      "observed_at": "2026-11-23T22:16:32.324645+00:00",
+      "input_sha256": "f9e406efd9273821ac9652c94c10021568537c83dc13a671f6965e15afa793f0",
+      "preview_sha256": "f9e406efd9273821ac9652c94c10021568537c83dc13a671f6965e15afa793f0",
+      "input_bytes": 253961,
+      "raw_score_label": "GenAI",
+      "raw_score": "0%",
+      "raw_ai_likelihood": "0%",
+      "raw_face_manipulation": "0%",
+      "raw_combined_score": "0%",
+      "raw_verdict": "Not likely to be AI-generated or Deepfake",
+      "raw_dom_text": "Click to try a file, pasteCtrl+V or drop it anywhere\nNot likely to be AI-generated or Deepfake\n0%\nGenAI\n0%\nFace manipulation\n0%\nDiffusion \nOther\n0%\nZ-Image\n0%\nWan\n0%\nVidu\n0%\nStable Diffusion\n0%\nSeedream\n0%\nReve\n0%\nRecraft\n0%\nQwen\n0%\nMidJourney\n0%\nMAI-Image\n0%\nKrea\n0%\nImagen / Nano Banana\n0%\nKling\n0%\nIdeogram\n0%\nHunyuan\n0%\nHiggsfield\n0%\nHiDream\n0%\nGrok\n0%\nGPT\n0%\nFlux\n0%\nFirefly\n0%\nDall-E\n0%\nCosmos\n0%\nGAN \nStyleGAN\n0%\nOther \nFace manipulation\n0%",
+      "input_files": [
+        {
+          "name": "archive-dali-1948.jpg",
+          "size": 253961
+        }
+      ],
+      "score_is_display_rounded": true,
+      "status": "completed",
+      "model_version": null,
+      "evidence_type": "visible_ui_and_preview_hash",
+      "score_representation": "displayed_rounded_percent",
+      "score_value": 0.0,
+      "raw_warning": null,
+      "score_semantics_ko": "공개 데모 화면의 GenAI 지표. Face manipulation 및 종합 지표와 별도로 보존한다. 표시된 0%는 정밀 API 값이 아니며 AI 미사용의 증명이 아니다.",
+      "evidence": {
+        "dom_path": "evidence/sightengine-archive-dali-1948.dom.json",
+        "screenshot_path": "evidence/sightengine-archive-dali-1948.png",
+        "screenshot_sha256": "6d968a96d780982709ce924c5bcb9b2987aa9bf4efbcfaa4dc8f97204571fe42",
+        "screenshot_bytes": 262333,
+        "screenshot_status": "retrieved_locally"
+      },
+      "input_local_path": "../images/archive-dali-1948.jpg",
+      "input_dimensions": {
+        "width": 1024,
+        "height": 838
+      },
+      "transformation": "none_downloaded_bytes_preserved"
+    },
+    {
+      "run_id": "sightengine-archive-socks-podium",
+      "image_id": "archive-socks-podium",
+      "detector": "sightengine",
+      "page_url": "https://sightengine.com/detect-ai-generated-images",
+      "observed_at": "2026-11-23T22:16:19.969941+00:00",
+      "input_sha256": "73ee4ca3ee1b58423073c989a324ea970bdacae6a0f94aa9d48a6928d1800136",
+      "preview_sha256": "73ee4ca3ee1b58423073c989a324ea970bdacae6a0f94aa9d48a6928d1800136",
+      "input_bytes": 1828674,
+      "raw_score_label": "GenAI",
+      "raw_score": "0%",
+      "raw_ai_likelihood": "0%",
+      "raw_face_manipulation": "0%",
+      "raw_combined_score": "0%",
+      "raw_verdict": "Not likely to be AI-generated or Deepfake",
+      "raw_dom_text": "Click to try a file, pasteCtrl+V or drop it anywhere\nNot likely to be AI-generated or Deepfake\n0%\nGenAI\n0%\nFace manipulation\n0%\nDiffusion \nOther\n0%\nZ-Image\n0%\nWan\n0%\nVidu\n0%\nStable Diffusion\n0%\nSeedream\n0%\nReve\n0%\nRecraft\n0%\nQwen\n0%\nMidJourney\n0%\nMAI-Image\n0%\nKrea\n0%\nImagen / Nano Banana\n0%\nKling\n0%\nIdeogram\n0%\nHunyuan\n0%\nHiggsfield\n0%\nHiDream\n0%\nGrok\n0%\nGPT\n0%\nFlux\n0%\nFirefly\n0%\nDall-E\n0%\nCosmos\n0%\nGAN \nStyleGAN\n0%\nOther \nFace manipulation\n0%",
+      "input_files": [
+        {
+          "name": "archive-socks-podium.jpg",
+          "size": 1828674
+        }
+      ],
+      "score_is_display_rounded": true,
+      "status": "completed",
+      "model_version": null,
+      "evidence_type": "visible_ui_and_preview_hash",
+      "score_representation": "displayed_rounded_percent",
+      "score_value": 0.0,
+      "raw_warning": null,
+      "score_semantics_ko": "공개 데모 화면의 GenAI 지표. Face manipulation 및 종합 지표와 별도로 보존한다. 표시된 0%는 정밀 API 값이 아니며 AI 미사용의 증명이 아니다.",
+      "evidence": {
+        "dom_path": "evidence/sightengine-archive-socks-podium.dom.json",
+        "screenshot_path": "evidence/sightengine-archive-socks-podium.png",
+        "screenshot_sha256": "e27f6a74d19177da01388f230c72863f0c4bde3e37b5dff186ceb58211d39b43",
+        "screenshot_bytes": 313832,
+        "screenshot_status": "retrieved_locally"
+      },
+      "input_local_path": "../images/archive-socks-podium.jpg",
+      "input_dimensions": {
+        "width": 4488,
+        "height": 2976
+      },
+      "transformation": "none_downloaded_bytes_preserved"
+    },
+    {
+      "run_id": "sightengine-97984",
+      "image_id": "97984",
+      "detector": "sightengine",
+      "page_url": "https://sightengine.com/detect-ai-generated-images",
+      "observed_at": "2026-11-23T22:17:01.731833+00:00",
+      "input_sha256": "e49921d81a803159d4720ab9f94a6d025890395bdd9e348bf48e4592599957c4",
+      "preview_sha256": "e49921d81a803159d4720ab9f94a6d025890395bdd9e348bf48e4592599957c4",
+      "input_bytes": 28992,
+      "raw_score_label": "GenAI",
+      "raw_score": "<10%",
+      "raw_ai_likelihood": "<10%",
+      "raw_face_manipulation": "<10%",
+      "raw_combined_score": "<10%",
+      "raw_verdict": "Not likely to be AI-generated or Deepfake",
+      "raw_dom_text": "Click to try a file, pasteCtrl+V or drop it anywhere\nNot likely to be AI-generated or Deepfake\n\nThis image is too small to classify with certainty.\n\n<10%\nGenAI\n<10%\nFace manipulation\n<10%\nDiffusion \nWan\n<10%\nOther\n<10%\nZ-Image\n<10%\nVidu\n<10%\nStable Diffusion\n<10%\nSeedream\n<10%\nReve\n<10%\nRecraft\n<10%\nQwen\n<10%\nMidJourney\n<10%\nMAI-Image\n<10%\nKrea\n<10%\nImagen / Nano Banana\n<10%\nKling\n<10%\nIdeogram\n<10%\nHunyuan\n<10%\nHiggsfield\n<10%\nHiDream\n<10%\nGrok\n<10%\nGPT\n<10%\nFlux\n<10%\nFirefly\n<10%\nDall-E\n<10%\nCosmos\n<10%\nGAN \nStyleGAN\n<10%\nOther \nFace manipulation\n<10%",
+      "input_files": [
+        {
+          "name": "97984-disaster-girl.jpg",
+          "size": 28992
+        }
+      ],
+      "score_is_display_rounded": true,
+      "status": "completed",
+      "model_version": null,
+      "evidence_type": "visible_ui_and_preview_hash",
+      "score_representation": "upper_bound",
+      "score_value": null,
+      "score_bound": {
+        "operator": "lt",
+        "value": 0.1
+      },
+      "raw_warning": "This image is too small to classify with certainty.",
+      "score_semantics_ko": "공개 데모 화면의 GenAI 지표. Face manipulation 및 종합 지표와 별도로 보존한다. 표시된 0%는 정밀 API 값이 아니며 AI 미사용의 증명이 아니다.",
+      "evidence": {
+        "dom_path": "evidence/sightengine-97984.dom.json",
+        "screenshot_path": "evidence/sightengine-97984.png",
+        "screenshot_sha256": "9ed689d58fe73f950091ebe31f9b548539988046d9c66ef56c05b70a60ec1774",
+        "screenshot_bytes": 320067,
+        "screenshot_status": "retrieved_locally"
+      },
+      "input_local_path": "../images/97984-disaster-girl.jpg",
+      "input_dimensions": {
+        "width": 500,
+        "height": 375
+      },
+      "transformation": "none_downloaded_bytes_preserved"
+    },
+    {
+      "run_id": "sightengine-27813981",
+      "image_id": "27813981",
+      "detector": "sightengine",
+      "page_url": "https://sightengine.com/detect-ai-generated-images",
+      "observed_at": "2026-11-23T22:17:02.436655+00:00",
+      "input_sha256": "e94749daeb308b15a9feaa90bd3cbcd8559b2b6dfa30755894d068377c15ef8d",
+      "preview_sha256": "e94749daeb308b15a9feaa90bd3cbcd8559b2b6dfa30755894d068377c15ef8d",
+      "input_bytes": 30850,
+      "raw_score_label": "GenAI",
+      "raw_score": "0%",
+      "raw_ai_likelihood": "0%",
+      "raw_face_manipulation": "0%",
+      "raw_combined_score": "0%",
+      "raw_verdict": "Not likely to be AI-generated or Deepfake",
+      "raw_dom_text": "Click to try a file, pasteCtrl+V or drop it anywhere\nNot likely to be AI-generated or Deepfake\n0%\nGenAI\n0%\nFace manipulation\n0%\nDiffusion \nOther\n0%\nZ-Image\n0%\nWan\n0%\nVidu\n0%\nStable Diffusion\n0%\nSeedream\n0%\nReve\n0%\nRecraft\n0%\nQwen\n0%\nMidJourney\n0%\nMAI-Image\n0%\nKrea\n0%\nImagen / Nano Banana\n0%\nKling\n0%\nIdeogram\n0%\nHunyuan\n0%\nHiggsfield\n0%\nHiDream\n0%\nGrok\n0%\nGPT\n0%\nFlux\n0%\nFirefly\n0%\nDall-E\n0%\nCosmos\n0%\nGAN \nStyleGAN\n0%\nOther \nFace manipulation\n0%",
+      "input_files": [
+        {
+          "name": "27813981-hide-the-pain-harold.jpg",
+          "size": 30850
+        }
+      ],
+      "score_is_display_rounded": true,
+      "status": "completed",
+      "model_version": null,
+      "evidence_type": "visible_ui_and_preview_hash",
+      "score_representation": "displayed_rounded_percent",
+      "score_value": 0.0,
+      "raw_warning": null,
+      "score_semantics_ko": "공개 데모 화면의 GenAI 지표. Face manipulation 및 종합 지표와 별도로 보존한다. 표시된 0%는 정밀 API 값이 아니며 AI 미사용의 증명이 아니다.",
+      "evidence": {
+        "dom_path": "evidence/sightengine-27813981.dom.json",
+        "screenshot_path": "evidence/sightengine-27813981.png",
+        "screenshot_sha256": "981436ad5ef54c8735799f1a0273a7727190e69f9df17e784d3e9f8c839e0764",
+        "screenshot_bytes": 264380,
+        "screenshot_status": "retrieved_locally"
+      },
+      "input_local_path": "../images/27813981-hide-the-pain-harold.jpg",
+      "input_dimensions": {
+        "width": 480,
+        "height": 601
+      },
+      "transformation": "none_downloaded_bytes_preserved"
+    },
+    {
+      "run_id": "sightengine-259237855",
+      "image_id": "259237855",
+      "detector": "sightengine",
+      "page_url": "https://sightengine.com/detect-ai-generated-images",
+      "observed_at": "2026-11-23T22:17:17.803458+00:00",
+      "input_sha256": "079ac1e86c4d8fdf44a4ad50bb21950ba20c7f597c3e00492b9f4d54307f7c5a",
+      "preview_sha256": "079ac1e86c4d8fdf44a4ad50bb21950ba20c7f597c3e00492b9f4d54307f7c5a",
+      "input_bytes": 192574,
+      "raw_score_label": "GenAI",
+      "raw_score": "0%",
+      "raw_ai_likelihood": "0%",
+      "raw_face_manipulation": "0%",
+      "raw_combined_score": "0%",
+      "raw_verdict": "Not likely to be AI-generated or Deepfake",
+      "raw_dom_text": "Click to try a file, pasteCtrl+V or drop it anywhere\nNot likely to be AI-generated or Deepfake\n0%\nGenAI\n0%\nFace manipulation\n0%\nDiffusion \nOther\n0%\nZ-Image\n0%\nWan\n0%\nVidu\n0%\nStable Diffusion\n0%\nSeedream\n0%\nReve\n0%\nRecraft\n0%\nQwen\n0%\nMidJourney\n0%\nMAI-Image\n0%\nKrea\n0%\nImagen / Nano Banana\n0%\nKling\n0%\nIdeogram\n0%\nHunyuan\n0%\nHiggsfield\n0%\nHiDream\n0%\nGrok\n0%\nGPT\n0%\nFlux\n0%\nFirefly\n0%\nDall-E\n0%\nCosmos\n0%\nGAN \nStyleGAN\n0%\nOther \nFace manipulation\n0%",
+      "input_files": [
+        {
+          "name": "259237855-laughing-leo.png",
+          "size": 192574
+        }
+      ],
+      "score_is_display_rounded": true,
+      "status": "completed",
+      "model_version": null,
+      "evidence_type": "visible_ui_and_preview_hash",
+      "score_representation": "displayed_rounded_percent",
+      "score_value": 0.0,
+      "raw_warning": null,
+      "score_semantics_ko": "공개 데모 화면의 GenAI 지표. Face manipulation 및 종합 지표와 별도로 보존한다. 표시된 0%는 정밀 API 값이 아니며 AI 미사용의 증명이 아니다.",
+      "evidence": {
+        "dom_path": "evidence/sightengine-259237855.dom.json",
+        "screenshot_path": "evidence/sightengine-259237855.png",
+        "screenshot_sha256": "ad068dd0113adff52520b2475e81d72ce4fdd4a1c6bea48733efc9a8c1d7e724",
+        "screenshot_bytes": 314805,
+        "screenshot_status": "retrieved_locally"
+      },
+      "input_local_path": "../images/259237855-laughing-leo.png",
+      "input_dimensions": {
+        "width": 470,
+        "height": 470
+      },
+      "transformation": "none_downloaded_bytes_preserved"
+    },
+    {
+      "run_id": "sightengine-188390779",
+      "image_id": "188390779",
+      "detector": "sightengine",
+      "observed_at": "2026-11-23T22:17:53.875206+00:00",
+      "input_sha256": "715798139c5deb743ab3e3a24f477e4c97fd5184ea43648a3d1fffb7b193ce07",
+      "status": "usage_limit",
+      "raw_error": "Free limit reached / Keep detecting — sign up free",
+      "model_version": null,
+      "page_url": "https://sightengine.com/detect-ai-generated-images",
+      "raw_score_label": null,
+      "raw_score": null,
+      "raw_ai_likelihood": null,
+      "raw_face_manipulation": null,
+      "raw_combined_score": null,
+      "raw_verdict": null,
+      "score_value": null,
+      "score_representation": null,
+      "raw_dom_text": "FREE LIMIT REACHED\nKeep detecting — sign up free",
+      "attempt_note": "무료 한도가 표시되어 추가 업로드와 재시도를 중단했다. 숫자 결과는 수신하지 못했다.",
+      "evidence": {
+        "dom_path": "evidence/sightengine-188390779.dom.json",
+        "screenshot_path": "evidence/sightengine-188390779.png",
+        "screenshot_sha256": "c47e0a94eef2b88ae1d0a15929de0679a2e29fe6b8fde2c37d80d8ed9dc457a9",
+        "screenshot_bytes": 351844,
+        "screenshot_status": "retrieved_locally"
+      },
+      "input_local_path": "../images/188390779-woman-yelling-at-cat.jpg",
+      "input_bytes": 32637,
+      "input_dimensions": {
+        "width": 680,
+        "height": 438
+      },
+      "transformation": "none_downloaded_bytes_preserved"
+    }
+  ],
+  "diagnostic_events_path": "evidence/loading-captures-excluded.json",
+  "provided_observations": [
+    {
+      "id": "provided-trump-96",
+      "type": "user_provided_screenshot",
+      "evidence_path": "evidence/provided-trump-96.png",
+      "evidence_sha256": "efa5f4267575e46c701e39e09e15f55b5c51ae9eb5b2445a20f0c05fbfe1c96f",
+      "visible_score_label": "AI Likelihood",
+      "visible_score": "96%",
+      "visible_badge": "96% FAKE",
+      "visible_classification": "Fake",
+      "visible_confidence": "High",
+      "input_file_sha256": null,
+      "original_checked_at": null,
+      "model_version": null,
+      "independently_reproduced": false,
+      "note": "확보한 트럼프 기관 JPEG와 화면 속 검사 입력 파일의 동일성은 확인하지 못했다. 직접 실행 결과와 구분하며, 이 차이로 탐지기 성능 변화나 모순을 결론짓지 않는다."
+    }
+  ],
+  "curatorial_findings": [
+    {
+      "image_id": "archive-dali-1948",
+      "basis": "기관 사진의 연출 장면과 촬영 기록을 함께 보여 줄 수 있다. ZeroGPT는 점수가 아닌 요금제 관련 제한을 표시했고 Sightengine GenAI는 0%였다.",
+      "interaction_option": "이미지를 보고 먼저 판단한 뒤 기관 캡션과 서로 다른 검사 상태를 공개한다.",
+      "status": "proposal_not_implemented"
+    },
+    {
+      "image_id": "97984",
+      "basis": "ZeroGPT의 Digitally Edited 분류와 97% REAL 배지가 함께 표시됐다. Sightengine은 <10%와 작은 이미지에 대한 불확실성 안내를 표시했다.",
+      "interaction_option": "점수에 먼저 반응하게 한 뒤 지표의 전체 이름과 안내 문구를 펼쳐 읽게 한다.",
+      "status": "proposal_not_implemented"
+    },
+    {
+      "image_id": "259237855",
+      "basis": "같은 파일에 ZeroGPT AI Likelihood 19%, Sightengine GenAI 0%가 표시됐다. 서로 다른 도구의 수치를 동등한 확률로 비교하지 않는다.",
+      "interaction_option": "두 검사 결과와 영화 캡처 출처의 확인 수준을 별도 증거로 제시한다.",
+      "status": "proposal_not_implemented"
+    }
+  ]
+}

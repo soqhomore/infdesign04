@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-23T22:02:37.287199+00:00",
+  "phase": "pilot",
+  "selection_rule": "사전에 8개 파일을 지정한다. 기관 사진 4건, 단일 사진에서 유래한 밈 2건, 영상 캡처 1건, 수동 콜라주 1건. 점수에 따라 파일을 제외하지 않는다. 트럼프 파일은 제공된 화면을 확인하기 위한 첫 검사 이후 이 목록에 포함했다.",
+  "scope": "원촬영 경위 확인 수준이 서로 다른 탐색 표본이며 정확도 평가용 확정 정답 세트가 아니다.",
+  "detectors": [
+    {
+      "id": "zerogpt",
+      "url": "https://www.zerogpt.com/ai-image-detector",
+      "method": "public_web_upload"
+    },
+    {
+      "id": "sightengine",
+      "url": "https://sightengine.com/detect-ai-generated-images",
+      "method": "public_web_upload_if_available"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "archive-trump-2017",
+      "title": "트럼프 · 2017년 공식 초상",
+      "kind": "institutional_photograph",
+      "origin_status": "institutional_record_found",
+      "local_path": "images/archive-trump-2017.jpg",
+      "sha256": "92cc69b15ff67b52e83fdb6055a6d69dba4f65d8a8a04faebd7685013f96db66",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/ppbd/00600/00608v.jpg",
+      "bytes": 467990,
+      "width": 808,
+      "height": 1024
+    },
+    {
+      "id": "archive-einstein-1947",
+      "title": "아인슈타인 · 1947년 초상",
+      "kind": "institutional_photograph",
+      "origin_status": "institutional_record_found",
+      "local_path": "images/archive-einstein-1947.jpg",
+      "sha256": "833f19a48ad579980ee262d46fb2aa42e048cc0f965ded7b43e5c09321a2b0f1",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/cph/3b40000/3b46000/3b46000/3b46036v.jpg",
+      "bytes": 342098,
+      "width": 827,
+      "height": 1024
+    },
+    {
+      "id": "archive-dali-1948",
+      "title": "달리와 공중의 고양이·물",
+      "kind": "institutional_photograph",
+      "origin_status": "institutional_record_found",
+      "local_path": "images/archive-dali-1948.jpg",
+      "sha256": "f9e406efd9273821ac9652c94c10021568537c83dc13a671f6965e15afa793f0",
+      "url": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/09600/09633v.jpg",
+      "bytes": 253961,
+      "width": 1024,
+      "height": 838
+    },
+    {
+      "id": "archive-socks-podium",
+      "title": "브리핑대의 고양이 삭스",
+      "kind": "institutional_photograph",
+      "origin_status": "institutional_record_found",
+      "local_path": "images/archive-socks-podium.jpg",
+      "sha256": "73ee4ca3ee1b58423073c989a324ea970bdacae6a0f94aa9d48a6928d1800136",
+      "url": "https://www.clintonlibrary.gov/sites/default/files/styles/wide/public/catalog/P10440-14a.jpg?h=15401d42",
+      "bytes": 1828674,
+      "width": 4488,
+      "height": 2976
+    },
+    {
+      "id": "97984",
+      "title": "불타는 집 앞 소녀 · Disaster Girl",
+      "kind": "photograph_repost",
+      "origin_status": "creator_and_subject_interview_found",
+      "local_path": "images/97984-disaster-girl.jpg",
+      "sha256": "e49921d81a803159d4720ab9f94a6d025890395bdd9e348bf48e4592599957c4",
+      "url": "https://i.imgflip.com/23ls.jpg",
+      "bytes": 28992,
+      "width": 500,
+      "height": 375
+    },
+    {
+      "id": "27813981",
+      "title": "고통을 숨기는 해럴드",
+      "kind": "photograph_repost",
+      "origin_status": "subject_account_found",
+      "local_path": "images/27813981-hide-the-pain-harold.jpg",
+      "sha256": "e94749daeb308b15a9feaa90bd3cbcd8559b2b6dfa30755894d068377c15ef8d",
+      "url": "https://i.imgflip.com/gk5el.jpg",
+      "bytes": 30850,
+      "width": 480,
+      "height": 601
+    },
+    {
+      "id": "259237855",
+      "title": "웃는 디카프리오 · Laughing Leo",
+      "kind": "video_still",
+      "origin_status": "primary_confirmation_pending",
+      "local_path": "images/259237855-laughing-leo.png",
+      "sha256": "079ac1e86c4d8fdf44a4ad50bb21950ba20c7f597c3e00492b9f4d54307f7c5a",
+      "url": "https://i.imgflip.com/4acd7j.png",
+      "bytes": 192574,
+      "width": 470,
+      "height": 470
+    },
+    {
+      "id": "188390779",
+      "title": "소리치는 여자와 고양이",
+      "kind": "manual_composite",
+      "origin_status": "secondary_origin_documented",
+      "local_path": "images/188390779-woman-yelling-at-cat.jpg",
+      "sha256": "715798139c5deb743ab3e3a24f477e4c97fd5184ea43648a3d1fffb7b193ce07",
+      "url": "https://i.imgflip.com/345v97.jpg",
+      "bytes": 32637,
+      "width": 680,
+      "height": 438
+    }
+  ],
+  "rules": [
+    "저장 파일 해시와 다운로드 파일 해시를 맞춘 뒤 업로드한다.",
+    "가능한 경우 브라우저 미리보기 blob의 해시도 기록해 결과와 입력을 연결한다.",
+    "점수 원문과 라벨·모델 공개 여부를 보존한다. 서로 다른 도구의 점수를 평균내지 않는다.",
+    "제공받은 96% 화면은 직접 실행 결과와 분리한다.",
+    "무료 한도·로그인·CAPTCHA가 나오면 중단하며 한도를 우회하지 않는다.",
+    "결과를 얻지 못한 시도는 성공 결과와 따로 기록한다.",
+    "AI 생성 대조군이 없어 이 파일럿에서 탐지기의 전체 정확도·오탐률을 추정하지 않는다."
+  ]
+}

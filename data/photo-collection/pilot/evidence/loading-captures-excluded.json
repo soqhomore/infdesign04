@@ -1,0 +1,68 @@
+[
+  {
+    "record": {
+      "run_id": "sightengine-archive-dali-1948",
+      "image_id": "archive-dali-1948",
+      "detector": "sightengine",
+      "page_url": "https://sightengine.com/detect-ai-generated-images",
+      "observed_at": "2026-11-23T22:13:17.948873+00:00",
+      "input_sha256": "f9e406efd9273821ac9652c94c10021568537c83dc13a671f6965e15afa793f0",
+      "preview_sha256": "f9e406efd9273821ac9652c94c10021568537c83dc13a671f6965e15afa793f0",
+      "input_bytes": 253961,
+      "raw_score_label": "GenAI",
+      "raw_score": null,
+      "raw_ai_likelihood": null,
+      "raw_face_manipulation": null,
+      "raw_combined_score": null,
+      "raw_verdict": null,
+      "raw_dom_text": "Click to try a file, pasteCtrl+V or drop it anywhere\nAnalyzing…",
+      "input_files": [
+        {
+          "name": "archive-dali-1948.jpg",
+          "size": 253961
+        }
+      ],
+      "score_is_display_rounded": true,
+      "status": "invalid_capture_loading",
+      "model_version": null,
+      "evidence_type": "visible_ui_and_preview_hash",
+      "observer_invalidated_reason": "분석 중 숨겨진 템플릿의 숫자를 읽은 관측이므로 점수 결과에서 제외한다.",
+      "raw_genai": null
+    },
+    "screenshot_status": "loading_screenshot_replaced_by_final_capture",
+    "excluded_from_result_counts": true
+  },
+  {
+    "record": {
+      "run_id": "sightengine-archive-socks-podium",
+      "image_id": "archive-socks-podium",
+      "detector": "sightengine",
+      "page_url": "https://sightengine.com/detect-ai-generated-images",
+      "observed_at": "2026-11-23T22:13:21.740812+00:00",
+      "input_sha256": "73ee4ca3ee1b58423073c989a324ea970bdacae6a0f94aa9d48a6928d1800136",
+      "preview_sha256": "73ee4ca3ee1b58423073c989a324ea970bdacae6a0f94aa9d48a6928d1800136",
+      "input_bytes": 1828674,
+      "raw_score_label": "GenAI",
+      "raw_score": null,
+      "raw_ai_likelihood": null,
+      "raw_face_manipulation": null,
+      "raw_combined_score": null,
+      "raw_verdict": null,
+      "raw_dom_text": "Click to try a file, pasteCtrl+V or drop it anywhere\nAnalyzing…",
+      "input_files": [
+        {
+          "name": "archive-socks-podium.jpg",
+          "size": 1828674
+        }
+      ],
+      "score_is_display_rounded": true,
+      "status": "invalid_capture_loading",
+      "model_version": null,
+      "evidence_type": "visible_ui_and_preview_hash",
+      "observer_invalidated_reason": "분석 중 숨겨진 템플릿의 숫자를 읽은 관측이므로 점수 결과에서 제외한다.",
+      "raw_genai": null
+    },
+    "screenshot_status": "loading_screenshot_replaced_by_final_capture",
+    "excluded_from_result_counts": true
+  }
+]

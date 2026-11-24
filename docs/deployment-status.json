@@ -1,0 +1,52 @@
+{
+  "attempted_at": "2026-11-23T23:21:12.298Z",
+  "status": "source_push_blocked_network",
+  "project_id": "appgprj_6b04c9d50ee48191af77860f474b12b9",
+  "site_created": true,
+  "owner_private_confirmed": true,
+  "expected_url": "https://baby-court-mobile-nov24.rusticpath2.chatgpt.site",
+  "live_url": null,
+  "source_checkout": "/Users/sqmr/Documents/ChatGPT/나도 벼락치기/deployments/baby-court-mobile",
+  "source_pushed": false,
+  "saved_version_id": null,
+  "deployment_id": null,
+  "previous_project": {
+    "project_id": "appgprj_6b045250635881919adea0af5b6681bb",
+    "error": "Sites project not found",
+    "manifest_preserved": true
+  },
+  "network_diagnostics": {
+    "git_server": "Could not resolve host: git.chatgpt-team.site",
+    "example_com": "ENOTFOUND",
+    "github_com": "ENOTFOUND"
+  },
+  "next_step": "Use the existing new project ID in a network-enabled execution environment; obtain a fresh repository credential, run source helper, then save and deploy privately. Do not create another Site.",
+  "prepared_archive": "/private/tmp/baby-court-mobile-new-site.tar.gz",
+  "archive_bytes": 12363544,
+  "archive_sha256": "ebca320330f1d2b1c9d870748f6507b1b8029a7c4093c15cbdbe5d5710f33e2f",
+  "local_checks": "passed: 8 tests, 226 references, 22 image hashes in new checkout",
+  "network_permission_request": {
+    "result": "rejected_by_automatic_approval_review",
+    "reason": "sandbox_approval: false; escalated execution permission requests are disabled"
+  },
+  "alternative_hosting": {
+    "provider": "Vercel",
+    "connection_confirmed": false,
+    "state": "suggested; awaiting user addition and account connection"
+  },
+  "github_target": {
+    "url": "https://github.com/soqhomore/infdesign04",
+    "visibility": "public",
+    "observed_empty": true,
+    "local_checkout": "/Users/sqmr/Documents/ChatGPT/나도 벼락치기/deployments/infdesign04",
+    "local_commit_sha": "ee9df2199b98392d1db4591d6371b885de599206",
+    "source_prepared": true,
+    "workflow": ".github/workflows/pages.yml",
+    "checks": "8 state tests, 226 references, 22 image hashes passed",
+    "credential_scan": "clean",
+    "pushed": false,
+    "pages_deployed": false,
+    "connection_confirmed": false,
+    "next_step": "Add GitHub and authorize this repository; do not request project redesign or recreate the repository."
+  }
+}

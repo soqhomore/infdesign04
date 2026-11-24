@@ -1,0 +1,6 @@
+{
+  "source": "firecrawl_interact_returned_output",
+  "success": true,
+  "stdout": "{\"run_id\": \"zerogpt-archive-dali-1948\", \"image_id\": \"archive-dali-1948\", \"detector\": \"zerogpt\", \"page_url\": \"https://www.zerogpt.com/ai-image-detector\", \"observed_at\": \"2026-11-23T22:06:29.486379+00:00\", \"input_sha256\": \"f9e406efd9273821ac9652c94c10021568537c83dc13a671f6965e15afa793f0\", \"status\": \"blocked_content_plan\", \"raw_error\": \"Your image could not be processed because it contains content that is restricted on your current plan(i). Please revise your image or upgrade your plan to continue.\", \"raw_ai_likelihood\": null, \"raw_classification\": null, \"model_version\": null, \"evidence_type\": \"visible_ui_error_after_verified_file_upload\"}\n",
+  "stderr": ""
+}

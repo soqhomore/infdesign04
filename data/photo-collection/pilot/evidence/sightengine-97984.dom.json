@@ -1,0 +1,27 @@
+{
+  "run_id": "sightengine-97984",
+  "image_id": "97984",
+  "detector": "sightengine",
+  "page_url": "https://sightengine.com/detect-ai-generated-images",
+  "observed_at": "2026-11-23T22:17:01.731833+00:00",
+  "input_sha256": "e49921d81a803159d4720ab9f94a6d025890395bdd9e348bf48e4592599957c4",
+  "preview_sha256": "e49921d81a803159d4720ab9f94a6d025890395bdd9e348bf48e4592599957c4",
+  "input_bytes": 28992,
+  "raw_score_label": "GenAI",
+  "raw_score": "<10%",
+  "raw_ai_likelihood": "<10%",
+  "raw_face_manipulation": "<10%",
+  "raw_combined_score": "<10%",
+  "raw_verdict": "Not likely to be AI-generated or Deepfake",
+  "raw_dom_text": "Click to try a file, pasteCtrl+V or drop it anywhere\nNot likely to be AI-generated or Deepfake\n\nThis image is too small to classify with certainty.\n\n<10%\nGenAI\n<10%\nFace manipulation\n<10%\nDiffusion \nWan\n<10%\nOther\n<10%\nZ-Image\n<10%\nVidu\n<10%\nStable Diffusion\n<10%\nSeedream\n<10%\nReve\n<10%\nRecraft\n<10%\nQwen\n<10%\nMidJourney\n<10%\nMAI-Image\n<10%\nKrea\n<10%\nImagen / Nano Banana\n<10%\nKling\n<10%\nIdeogram\n<10%\nHunyuan\n<10%\nHiggsfield\n<10%\nHiDream\n<10%\nGrok\n<10%\nGPT\n<10%\nFlux\n<10%\nFirefly\n<10%\nDall-E\n<10%\nCosmos\n<10%\nGAN \nStyleGAN\n<10%\nOther \nFace manipulation\n<10%",
+  "input_files": [
+    {
+      "name": "97984-disaster-girl.jpg",
+      "size": 28992
+    }
+  ],
+  "score_is_display_rounded": true,
+  "status": "completed",
+  "model_version": null,
+  "evidence_type": "visible_ui_and_preview_hash"
+}

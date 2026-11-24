@@ -1,0 +1,22 @@
+{
+  "run_id": "sightengine-archive-trump-2017",
+  "image_id": "archive-trump-2017",
+  "detector": "sightengine",
+  "observed_at": "2026-11-23T22:11:22.703498+00:00",
+  "input_sha256": "92cc69b15ff67b52e83fdb6055a6d69dba4f65d8a8a04faebd7685013f96db66",
+  "preview_sha256": "92cc69b15ff67b52e83fdb6055a6d69dba4f65d8a8a04faebd7685013f96db66",
+  "input_bytes": 467990,
+  "raw_genai": "0%",
+  "raw_face_manipulation": "1%",
+  "raw_verdict": "Not likely to be AI-generated or Deepfake",
+  "status": "completed",
+  "model_version": null,
+  "score_is_display_rounded": true,
+  "raw_dom_text": "Detect AI-generated images.\nDeepfake Detection\nIdentify face swaps and AI manipulation.\nAI Video Detection\nSpot AI-generated video content.\nAI Voice Detection\nNEW\nDetect AI-generated speech.\nAI Music Detection\nDetect AI-generated music.\n🔍\nVISUAL SEARCH\nImage & Video Search\nFind duplicates and similar content.\n🧑\nPEOPLE & IDENTITY\nProfile image validation\nValidate images based on face visibility, quality, filters and more.\nAge group estimation\nImplement age group verifications.\nFace Liveness Detection\nNEW\nDetect spoofing attempts and presentation attacks.\n📊\nIMAGE ANALYSIS & OCR\nOCR\nExtract text from images and videos at scale.\nImage Quality\nAssess technical and aesthetical quality.\nExplore all models & documentation\nGet API Keys\nDemoPricingResources\n📘\nLEARN\nKnowledge Center\nNews, research and guides\nAPI Documentation\nLearn to use the API and discover all features\nFAQ\nAnswers to common questions on the API and plans.\n🧰\nFREE TOOLS\nC2PA Checker\nVerify Content Credentials. Your image stays in your browser.\nEXIF & Metadata Viewer\nInspect hidden image metadata. Your image stays in your browser.\nAI or Not game\nCan you tell real images, videos and music from AI?\nAbout us\nGet API Keys\nLoginSIGN UP\nDetect AI-generated images\nClick to try a file, pasteCtrl+V or drop it anywhere\nNot likely to be AI-generated or Deepfake\n1%\nGenAI\n0%\nFace manipulation\n1%\nDiffusion \nOther\n0%\nZ-Image\n0%\nWan\n0%\nVidu\n0%\nStable Diffusion\n0%\nSeedream\n0%\nReve\n0%\nRecraft\n0%\nQwen\n0%\nMidJourney\n0%\nMAI-Image\n0%\nKrea\n0%\nImagen / Nano Banana\n0%\nKling\n0%\nIdeogram\n0%\nHunyuan\n0%\nHiggsfield\n0%\nHiDream\n0%\nGrok\n0%\nGPT\n0%\nFlux\n0%\nFirefly\n0%\nDall-E\n0%\nCosmos\n0%\nGAN \nStyleGAN\n0%\nOther \nFace manipulation\n1%\n",
+  "input_files": [
+    {
+      "name": "trump-2017.jpg",
+      "size": 467990
+    }
+  ]
+}

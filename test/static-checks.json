@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "local_links_and_anchors_checked": 226,
+  "unchanged_image_hashes_checked": 22,
+  "preserved_journal_files": 3,
+  "generated_cases": 4,
+  "source_matched_detector_outcomes": 8,
+  "embedded_data_matches_canonical_records": true
+}

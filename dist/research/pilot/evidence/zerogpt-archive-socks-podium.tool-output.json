@@ -1,0 +1,6 @@
+{
+  "source": "firecrawl_interact_returned_output",
+  "success": true,
+  "stdout": "{\"run_id\": \"zerogpt-archive-socks-podium\", \"image_id\": \"archive-socks-podium\", \"detector\": \"zerogpt\", \"page_url\": \"https://www.zerogpt.com/ai-image-detector\", \"observed_at\": \"2026-11-23T22:07:42.745881+00:00\", \"input_sha256\": \"73ee4ca3ee1b58423073c989a324ea970bdacae6a0f94aa9d48a6928d1800136\", \"status\": \"no_result_observed\", \"raw_ai_likelihood\": null, \"raw_classification\": null, \"model_version\": null, \"attempt_note\": \"업로드 단계의 도구 실행이 시간 초과했고, 복구 시 업로드 초기 화면이었다. 점수 수신을 확인하지 못했다.\"}\n\"[{\\\"className\\\":\\\"file-input\\\",\\\"files\\\":[]}]\"\n\n",
+  "stderr": ""
+}

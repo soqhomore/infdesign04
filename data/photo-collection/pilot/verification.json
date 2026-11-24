@@ -1,0 +1,14 @@
+{
+  "verified_at": "2026-11-23T22:23:04.049695+00:00",
+  "status": "passed",
+  "image_hashes_bytes_dimensions_checked": 22,
+  "input_detector_outcomes_checked": 16,
+  "completed_results_checked": 13,
+  "unsuccessful_outcomes_checked": 3,
+  "sightengine_evidence_pngs_checked": 8,
+  "provided_screenshot_hash_checked": true,
+  "local_html_references_and_anchors_checked": 125,
+  "json_files_parsed": 20,
+  "visual_rendering_of_local_gallery_verified": false,
+  "method": "Local file hashes, byte counts, sips dimensions, evidence consistency, JSON parsing, HTML links and anchors; no re-submission to detector services."
+}
