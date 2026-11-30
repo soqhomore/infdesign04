@@ -1,0 +1,9 @@
+{
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/", "destination": "/dual-path.html" }
+  ],
+  "redirects": [
+    { "source": "/dist/:path*", "destination": "/:path*", "permanent": false }
+  ]
+}
