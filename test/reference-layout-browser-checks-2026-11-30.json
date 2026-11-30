@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-30",
+  "browser": "Chromium through Chrome DevTools",
+  "story_viewport_widths": [320, 390, 768, 1440, 1920],
+  "studio_viewport_widths": [390, 1440],
+  "legacy_viewport_widths": [390, 1440],
+  "passed": [
+    "No horizontal document overflow at checked widths",
+    "Reference logo and concept image loaded without cropping",
+    "Story text width stayed at or below 640px on desktop",
+    "Mobile reading order: logo, concept image, question, reading link, contents, sections",
+    "Six scene sections and native question disclosures remained available",
+    "Editor opened the article view and global properties",
+    "Element selection, color edits, undo, and 3D view switching worked",
+    "Uploaded MaruBuri font loaded inside the redesigned article iframe",
+    "Old saved settings upgraded to designVersion 2 while retaining a custom Arial font",
+    "An old first-scene heading override migrated to the new heading DOM path and applied rgb(18,52,86)",
+    "Legacy initial-judgment interaction remained functional",
+    "All 26 manuscript paragraphs matched the original after stripping generated markup",
+    "Both distributed reference assets matched ref byte-for-byte",
+    "19 Node tests and 266 static local link and anchor checks passed"
+  ],
+  "contrast_ratios": {
+    "accent_on_paper": 5.95,
+    "ivory_on_ink": 14.31
+  },
+  "not_checked": ["Physical mobile devices", "Safari", "Public deployment"]
+}

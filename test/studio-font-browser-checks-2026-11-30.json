@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-30",
+  "browser": "Chromium via Chrome DevTools",
+  "surfaces": ["file:// direct opening", "http://127.0.0.1:8765 temporary local server"],
+  "fixture": "MaruBuri-Regular.otf, 960344 bytes; fixture was not added to the repository",
+  "passed": [
+    "Installed font list and Pretendard name search in the regular file preview tab",
+    "OTF addition through a file input change, actual FontFace loaded status, and editable preview text",
+    "Uploaded font persisted in IndexedDB and loaded again after a page reload",
+    "Settings export embedded 1280460 base64 characters and retained the font reference",
+    "Fresh isolated browser context imported settings and loaded the embedded font",
+    "Body, title, selected paragraph, and 3D caption applied the uploaded font",
+    "Both article versions loaded the uploaded font in their own document.fonts sets",
+    "Undo removed a selected-element font override",
+    "Escape closed the picker without applying its previewed font",
+    "Old version 1 settings without fontFiles remained compatible",
+    "Corrupt settings import preserved the current settings",
+    "Invalid font bytes and SVG files were rejected while existing library entries were retained",
+    "Simulated local-font permission denial left file addition enabled",
+    "Simulated unavailable queryLocalFonts and blocked IndexedDB still allowed drag-drop font loading, application, and exportable font bytes",
+    "390x844 mobile emulation: no horizontal overflow and visible apply button",
+    "320x568 mobile emulation: scrollable dialog, no horizontal overflow, and visible sticky apply button"
+  ],
+  "simulation_details": {
+    "installed_face_loading": "ArialMT was selected using a stubbed query result; the local FontFace itself was loaded by the browser",
+    "permission_denial": "queryLocalFonts rejected with NotAllowedError",
+    "storage_blocked": "indexedDB getter threw SecurityError before application scripts loaded",
+    "file_selection": "DataTransfer/File objects dispatched through the actual input and drop handlers"
+  },
+  "not_checked": ["Physical mobile devices", "Safari", "Public deployment", "Browser-native OS file chooser"]
+}

@@ -1,0 +1,493 @@
+{
+  "version": 1,
+  "designVersion": 2,
+  "global": {
+    "paper": "#dedbcf",
+    "ink": "#14213a",
+    "accent": "#173fc4",
+    "surface": "#f4f2e9",
+    "muted": "#565e57",
+    "line": "#adafa5",
+    "bodyFont": "'CourtFont_a56b268547f59cc7cb43bba84c6ac01c',sans-serif",
+    "titleFont": "'CourtFont_dd9f73de8e7375d715946010d3275f2f',sans-serif",
+    "bodySize": 18,
+    "titleSize": 60,
+    "lineHeight": 2.8,
+    "tracking": -0.065,
+    "titleTracking": 0.045,
+    "contentWidth": 640,
+    "sectionSpace": 58,
+    "showRules": true
+  },
+  "elements": {},
+  "nodes": {
+    "story": [],
+    "legacy": []
+  },
+  "scenes": {
+    "submission": {
+      "camera": {
+        "yaw": 28,
+        "pitch": 33,
+        "distance": 13,
+        "fov": 42,
+        "targetX": 0,
+        "targetY": 1,
+        "targetZ": 0
+      },
+      "caption": {
+        "titleFont": "-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif",
+        "bodyFont": "-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif",
+        "titleSize": 30,
+        "bodySize": 12,
+        "tracking": -0.06,
+        "lineHeight": 1.8,
+        "color": "#14213a",
+        "left": 28,
+        "bottom": 66,
+        "titleText": "제출 앞에서",
+        "bodyText": "내용에 대한 고민에 의심받을 걱정이 더해졌다.",
+        "titleVisible": true,
+        "bodyVisible": true
+      },
+      "background": "#d0cebf",
+      "surface": "#bac0c7",
+      "paper": "#f4f2e9",
+      "accent": "#173fc4",
+      "exposure": 1.15,
+      "grid": false,
+      "shadows": true,
+      "objects": {}
+    },
+    "process": {
+      "camera": {
+        "yaw": 35,
+        "pitch": 52,
+        "distance": 10,
+        "fov": 42,
+        "targetX": 0,
+        "targetY": 1,
+        "targetZ": 0
+      },
+      "caption": {
+        "titleFont": "-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif",
+        "bodyFont": "-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif",
+        "titleSize": 30,
+        "bodySize": 12,
+        "tracking": -0.06,
+        "lineHeight": 1.8,
+        "color": "#14213a",
+        "left": 28,
+        "bottom": 66,
+        "titleText": "만들어진 과정",
+        "bodyText": "팀의 판단과 도움받은 범위를 함께 본다.",
+        "titleVisible": true,
+        "bodyVisible": true
+      },
+      "background": "#d0cebf",
+      "surface": "#bac0c7",
+      "paper": "#f4f2e9",
+      "accent": "#173fc4",
+      "exposure": 1.15,
+      "grid": false,
+      "shadows": true,
+      "objects": {}
+    },
+    "interview": {
+      "camera": {
+        "yaw": 0,
+        "pitch": 20,
+        "distance": 15,
+        "fov": 42,
+        "targetX": 0,
+        "targetY": 1,
+        "targetZ": 0
+      },
+      "caption": {
+        "titleFont": "-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif",
+        "bodyFont": "-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif",
+        "titleSize": 30,
+        "bodySize": 12,
+        "tracking": -0.06,
+        "lineHeight": 1.8,
+        "color": "#14213a",
+        "left": 28,
+        "bottom": 66,
+        "titleText": "입증만 하면 된다",
+        "bodyText": "설명하면 된다는 안내 뒤에도 불안은 남았다.",
+        "titleVisible": true,
+        "bodyVisible": true
+      },
+      "background": "#d0cebf",
+      "surface": "#bac0c7",
+      "paper": "#f4f2e9",
+      "accent": "#173fc4",
+      "exposure": 1.15,
+      "grid": false,
+      "shadows": true,
+      "objects": {}
+    },
+    "numbers": {
+      "camera": {
+        "yaw": -24,
+        "pitch": 38,
+        "distance": 11,
+        "fov": 42,
+        "targetX": 0,
+        "targetY": 1,
+        "targetZ": 0
+      },
+      "caption": {
+        "titleFont": "-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif",
+        "bodyFont": "-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif",
+        "titleSize": 30,
+        "bodySize": 12,
+        "tracking": -0.06,
+        "lineHeight": 1.8,
+        "color": "#14213a",
+        "left": 28,
+        "bottom": 66,
+        "titleText": "숫자를 의심하면서도",
+        "bodyText": "도구를 의심하면서 타인의 판단에 대비한다.",
+        "titleVisible": true,
+        "bodyVisible": true
+      },
+      "background": "#d0cebf",
+      "surface": "#bac0c7",
+      "paper": "#f4f2e9",
+      "accent": "#173fc4",
+      "exposure": 1.15,
+      "grid": false,
+      "shadows": true,
+      "objects": {}
+    },
+    "questions": {
+      "camera": {
+        "yaw": 40,
+        "pitch": 50,
+        "distance": 11,
+        "fov": 42,
+        "targetX": 0,
+        "targetY": 1,
+        "targetZ": 0
+      },
+      "caption": {
+        "titleFont": "-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif",
+        "bodyFont": "-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif",
+        "titleSize": 30,
+        "bodySize": 12,
+        "tracking": -0.06,
+        "lineHeight": 1.8,
+        "color": "#14213a",
+        "left": 28,
+        "bottom": 66,
+        "titleText": "무엇을 설명해야 하나",
+        "bodyText": "질문마다 필요한 자료와 그 한계가 다르다.",
+        "titleVisible": true,
+        "bodyVisible": true
+      },
+      "background": "#d0cebf",
+      "surface": "#bac0c7",
+      "paper": "#f4f2e9",
+      "accent": "#173fc4",
+      "exposure": 1.15,
+      "grid": false,
+      "shadows": true,
+      "objects": {}
+    },
+    "enough": {
+      "camera": {
+        "yaw": 24,
+        "pitch": 48,
+        "distance": 23,
+        "fov": 42,
+        "targetX": 0,
+        "targetY": 1,
+        "targetZ": 0
+      },
+      "caption": {
+        "titleFont": "-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif",
+        "bodyFont": "-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif",
+        "titleSize": 30,
+        "bodySize": 12,
+        "tracking": -0.06,
+        "lineHeight": 1.8,
+        "color": "#14213a",
+        "left": 28,
+        "bottom": 66,
+        "titleText": "충분한 설명",
+        "bodyText": "검토할 내용과 검토를 마칠 조건을 묻는다.",
+        "titleVisible": true,
+        "bodyVisible": true
+      },
+      "background": "#d0cebf",
+      "surface": "#bac0c7",
+      "paper": "#f4f2e9",
+      "accent": "#173fc4",
+      "exposure": 1.15,
+      "grid": false,
+      "shadows": true,
+      "objects": {}
+    }
+  },
+  "fontFiles": [
+    {
+      "id": "CourtFont_1c318f0498de01c4386ff34a079ecb86",
+      "name": "Pretendard Regular",
+      "source": "local",
+      "local": "Pretendard-Regular"
+    },
+    {
+      "id": "CourtFont_3462148923e8e46e36ebe37932698e4c",
+      "name": "Pretendard Variable",
+      "source": "local",
+      "local": "PretendardVariable-Medium"
+    },
+    {
+      "id": "CourtFont_6932be23a65c2a2dc1c8fdb2cbfdb7e5",
+      "name": "Al Nile",
+      "source": "local",
+      "local": "AlNile"
+    },
+    {
+      "id": "CourtFont_75c8a0aee44fb37df21af5131ef74f5c",
+      "name": "Chalkboard",
+      "source": "local",
+      "local": "Chalkboard"
+    },
+    {
+      "id": "CourtFont_7e7dd59be26e820ce0ba0b8cf94860f9",
+      "name": "Copperplate Light",
+      "source": "local",
+      "local": "Copperplate-Light"
+    },
+    {
+      "id": "CourtFont_87fc69a038bc75fdb787317d0d6063c8",
+      "name": "조선굴림체",
+      "source": "local",
+      "local": "ChosunGu"
+    },
+    {
+      "id": "CourtFont_a56b268547f59cc7cb43bba84c6ac01c",
+      "name": "Pretendard Variable",
+      "source": "local",
+      "local": "PretendardVariable-Light"
+    },
+    {
+      "id": "CourtFont_b0117eb34fb4da583ebb1da48470ac3f",
+      "name": "Pretendard Variable",
+      "source": "local",
+      "local": "PretendardVariable-Regular"
+    },
+    {
+      "id": "CourtFont_b6f2c803392abeb2a781e2bd56f9ee0b",
+      "name": "Andale Mono",
+      "source": "local",
+      "local": "AndaleMono"
+    },
+    {
+      "id": "CourtFont_c691b893d2c2cdd5e25e8765762b6760",
+      "name": "Copperplate",
+      "source": "local",
+      "local": "Copperplate"
+    },
+    {
+      "id": "CourtFont_d2dcf4fd66231cf13bef2635c913f07e",
+      "name": "HS여름물빛체 2.0",
+      "source": "local",
+      "local": "HSYeoleum2.0-Regular"
+    },
+    {
+      "id": "CourtFont_f0a2bc5a15c6a2325127918f9089797c",
+      "name": "Apple SD 산돌고딕 Neo 무거운",
+      "source": "local",
+      "local": "AppleSDGothicNeo-Heavy"
+    },
+    {
+      "id": "CourtFont_3a1c9d9c8d72a4c9f1afaf9618ebeb4b",
+      "name": "조선굵은고딕 · Regular",
+      "source": "local",
+      "local": "ChosunKg"
+    },
+    {
+      "id": "CourtFont_ff26af5861c2702af2934f57fa1bcef0",
+      "name": "조선로고체 · Regular",
+      "source": "local",
+      "local": "ChosunLo"
+    },
+    {
+      "id": "CourtFont_4d1796e458ef956df4e8ef12435b43fd",
+      "name": "나눔명조 Bold",
+      "source": "local",
+      "local": "NanumMyeongjoBold"
+    },
+    {
+      "id": "CourtFont_eb38323870ed13d6d137e48997303343",
+      "name": "학교안심 우주 R",
+      "source": "local",
+      "local": "HakgyoansimWoojuR"
+    },
+    {
+      "id": "CourtFont_d82903601d1ab3678bc2f6a22dd70e5b",
+      "name": "리틱체 Light",
+      "source": "local",
+      "local": "REATIC-Light"
+    },
+    {
+      "id": "CourtFont_4ee78539022920b0210d6d1343966abc",
+      "name": "리틱체 Narrow Bold",
+      "source": "local",
+      "local": "REATIC-NarrowBold"
+    },
+    {
+      "id": "CourtFont_d66cc495717b8cb44047e7e7cc7598c7",
+      "name": "리틱체 Narrow",
+      "source": "local",
+      "local": "REATIC-Narrow"
+    },
+    {
+      "id": "CourtFont_dd9f73de8e7375d715946010d3275f2f",
+      "name": "리틱체 Bold",
+      "source": "local",
+      "local": "REATIC-Bold"
+    },
+    {
+      "id": "CourtFont_19f4b73b7a060ac66dea93a808b10c04",
+      "name": "리틱체 고정폭 Narrow",
+      "source": "local",
+      "local": "REATICFixed-Narrow"
+    },
+    {
+      "id": "CourtFont_ad4e4554d57b5179fa934c21352bc12c",
+      "name": "리틱체 고정폭 Light",
+      "source": "local",
+      "local": "REATICFixed-Light"
+    },
+    {
+      "id": "CourtFont_cf1a7ce051b3f834f5e1ffb95c4e85d2",
+      "name": "리틱체 고정폭 Wide",
+      "source": "local",
+      "local": "REATICFixed-Wide"
+    },
+    {
+      "id": "CourtFont_6cc77b2d2a5027e59157484670f28643",
+      "name": "리틱체 고정폭 Narrow Light",
+      "source": "local",
+      "local": "REATICFixed-NarrowLight"
+    },
+    {
+      "id": "CourtFont_3638aedbb8dd75aada73aca9d7c2dd56",
+      "name": "리틱체 고정폭 Bold",
+      "source": "local",
+      "local": "REATICFixed-Bold"
+    },
+    {
+      "id": "CourtFont_0f398a267d4ef4a2fda0eebb3568173c",
+      "name": "리틱체 Wide Bold",
+      "source": "local",
+      "local": "REATIC-WideBold"
+    },
+    {
+      "id": "CourtFont_497dad1aae37c0b3b186f0cd27c182e2",
+      "name": "리틱체 고정폭 Wide Light",
+      "source": "local",
+      "local": "REATICFixed-WideLight"
+    },
+    {
+      "id": "CourtFont_95bb78b91e3c4d136cc411e0ab28f1fd",
+      "name": "리틱체 고정폭 Regular",
+      "source": "local",
+      "local": "REATICFixed-Regular"
+    },
+    {
+      "id": "CourtFont_7cbc592ceedd6f62856d35216f680761",
+      "name": "리틱체 Wide Light",
+      "source": "local",
+      "local": "REATIC-WideLight"
+    },
+    {
+      "id": "CourtFont_f21c6741e24285cc0338969293affdfe",
+      "name": "리틱체 Narrow Light",
+      "source": "local",
+      "local": "REATIC-NarrowLight"
+    },
+    {
+      "id": "CourtFont_c65b536af3da2fbf188c47e5fe1a0030",
+      "name": "리틱체 Wide",
+      "source": "local",
+      "local": "REATIC-Wide"
+    },
+    {
+      "id": "CourtFont_18ff4651a9fb4c4e027edf36c863479a",
+      "name": "리틱체 고정폭 Narrow Bold",
+      "source": "local",
+      "local": "REATICFixed-NarrowBold"
+    },
+    {
+      "id": "CourtFont_7170173337fddd2d41acf5ba8fe38212",
+      "name": "리틱체 Regular",
+      "source": "local",
+      "local": "REATIC-Regular"
+    },
+    {
+      "id": "CourtFont_786aeee36f408254d235ecf696c58e61",
+      "name": "리틱체 고정폭 Wide Bold",
+      "source": "local",
+      "local": "REATICFixed-WideBold"
+    },
+    {
+      "id": "CourtFont_9a81cebdedee41605aa0168455cb6d5e",
+      "name": "4 Fromages-Regular",
+      "source": "local",
+      "local": "4-Fromages-Regular"
+    },
+    {
+      "id": "CourtFont_518a6e4f020f99167d58c2d9cadda9f9",
+      "name": "American Typewriter Condensed Bold",
+      "source": "local",
+      "local": "AmericanTypewriter-CondensedBold"
+    },
+    {
+      "id": "CourtFont_ff662a7c04b89bc1ed388b947760e75b",
+      "name": "Apple SD 산돌고딕 Neo 얇은체 · Thin",
+      "source": "local",
+      "local": "AppleSDGothicNeo-Thin"
+    },
+    {
+      "id": "CourtFont_b2c116a53b1fa8b44f4848ab8dfa18b8",
+      "name": "Apple SD 산돌고딕 Neo 세미볼드체 · SemiBold",
+      "source": "local",
+      "local": "AppleSDGothicNeo-SemiBold"
+    },
+    {
+      "id": "CourtFont_037984f97ffca307bbf98ffa5966414c",
+      "name": "Apple SD 산돌고딕 Neo 일반체 · Regular",
+      "source": "local",
+      "local": "AppleSDGothicNeo-Regular"
+    },
+    {
+      "id": "CourtFont_267e94412eece73360842d55c3c637ff",
+      "name": "Apple SD 산돌고딕 Neo 아주옅은체 · UltraLight",
+      "source": "local",
+      "local": "AppleSDGothicNeo-UltraLight"
+    },
+    {
+      "id": "CourtFont_3093ea30be8ef24ab7ddf6ccdd94bb49",
+      "name": "Avenir Oblique",
+      "source": "local",
+      "local": "Avenir-Oblique"
+    },
+    {
+      "id": "CourtFont_32cf103d39f7e61badd61f58a726f27b",
+      "name": "Apple Braille Outline 6 Dot",
+      "source": "local",
+      "local": "AppleBraille-Outline6Dot"
+    },
+    {
+      "id": "CourtFont_aee873801c9a3a5befe92045ca0aa260",
+      "name": "Apple Braille Outline 8 Dot",
+      "source": "local",
+      "local": "AppleBraille-Outline8Dot"
+    }
+  ]
+}

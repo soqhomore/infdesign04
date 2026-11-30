@@ -166,7 +166,7 @@ function updateProgress() {
   const percentage = available > 0 ? Math.min(100, Math.max(0, scrollY / available * 100)) : 0;
   document.getElementById('reading-progress').style.width = `${percentage}%`;
   document.getElementById('progress-label').textContent = `${Math.round(percentage)}%`;
-  if (!reducedMotion() && scrollY < innerHeight) {
+  if (!reducedMotion() && scrollY < innerHeight && !document.querySelector('.concept-plate')) {
     document.querySelector('.cover-objects').style.translate = `0 ${Math.min(8, scrollY * .014)}px`;
   }
   scrollFrame = false;

@@ -1,0 +1,91 @@
+{
+  "date": "2026-11-30",
+  "scope": "Local file-based editing workspace, Chromium browser emulation; no deployment",
+  "three_revision": "170",
+  "node_tests_passed": 13,
+  "static_check": {
+    "status": "passed",
+    "local_links_and_anchors_checked": 252,
+    "unchanged_image_hashes_checked": 22,
+    "preserved_journal_files": 3,
+    "generated_cases": 4,
+    "source_matched_detector_outcomes": 8,
+    "embedded_data_matches_canonical_records": true
+  },
+  "browser_checks": {
+    "desktop_viewport": [
+      1440,
+      1000
+    ],
+    "mobile_viewport_and_page_width": [
+      390,
+      390
+    ],
+    "webgl_rendered": true,
+    "mouse_drag_camera": {
+      "yaw_before": 28,
+      "yaw_after": -111,
+      "reset": 28
+    },
+    "keyboard_camera": {
+      "yaw_before": 28,
+      "yaw_after": 33
+    },
+    "independent_scene_camera": {
+      "submission_edited_yaw": 57,
+      "process_yaw": 35,
+      "restored_submission_yaw": 57
+    },
+    "selected_heading_computed_style": {
+      "fontSize": 48,
+      "letterSpacingEm": 0.04
+    },
+    "object_edit_and_undo": {
+      "x": 1.7,
+      "scaleX": 1.5,
+      "hide_then_undo": true
+    },
+    "json_export_import": {
+      "version": 1,
+      "scenes": 6,
+      "imported_accent": "#345678"
+    },
+    "reload_restored_settings": true,
+    "article_element_scope_separation": {
+      "story_header": "#112233",
+      "legacy_header": "#eee9df"
+    },
+    "webgl_forced_unavailable": {
+      "fallback_message": true,
+      "article_editing_available": true,
+      "edited_tracking": 0.06
+    },
+    "normal_webgl_console_errors_and_warnings": 0,
+    "reset_to_defaults_after_checks": true
+  },
+  "preservation": {
+    "existing_files_compared": 410,
+    "unchanged_existing_files": 405,
+    "expected_changed_files": [
+      "baby-court/README.md",
+      "baby-court/test/static-checks.json",
+      "baby-court/dist/preview.html",
+      "baby-court/dist/index.html",
+      "baby-court/src/index.html"
+    ],
+    "missing_files": [],
+    "journal_and_research_unchanged": true,
+    "deployment_checkouts_unchanged": true
+  },
+  "not_checked": [
+    "Real phone hardware",
+    "Safari",
+    "Hosted HTTP deployment",
+    "OS file-picker and download UI; JSON round trip tested through browser File/Blob APIs"
+  ],
+  "remaining_product_scope": [
+    "Final character and courtroom assets",
+    "Scroll-linked transitions between reading and 3D scenes",
+    "Applying a chosen preset to a public build; editor currently stores preview settings"
+  ]
+}

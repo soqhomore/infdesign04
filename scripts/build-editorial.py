@@ -2,8 +2,12 @@
 from pathlib import Path
 from html import escape as e
 import json
+import shutil
 ROOT=Path(__file__).resolve().parent.parent
 D=ROOT/'dist'
+(D/'assets').mkdir(exist_ok=True)
+for asset in ['logo.svg', 'conceptimg.png']:
+ shutil.copyfile(ROOT/'ref'/asset,D/'assets'/asset)
 cases=json.loads((D/'data/cases.json').read_text())
 
 def record(run):

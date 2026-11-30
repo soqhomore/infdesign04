@@ -1,0 +1,71 @@
+[
+  {
+    "id": "constitution-score",
+    "sceneId": "results",
+    "side": "right",
+    "anchor": "94%",
+    "value": 94,
+    "unit": "%",
+    "description": "사람이 쓴 글에 나온 AI 생성 판정값",
+    "sourceOrganization": "교수신문",
+    "verification": {
+      "source": "최연구, AI 탐지기, 또 다른 불신과 혼란 부른다",
+      "url": "https://www.kyosu.net/news/articleView.html?idxno=140837",
+      "original": "현행 대한민국 헌법 전문 역시 “94% AI 생성”으로 판별됐다.",
+      "conditions": "필자가 보고한 단일 문서 검사 사례. 검사일·제품 버전·정확도 분모 미제시."
+    },
+    "label": "사람이 쓴 헌법 전문"
+  },
+  {
+    "id": "charter-score",
+    "sceneId": "results",
+    "side": "right",
+    "anchor": "93%",
+    "value": 93,
+    "unit": "%",
+    "description": "첫 검사기의 AI 작성 판정",
+    "sourceOrganization": "교수신문",
+    "verification": {
+      "source": "최연구, AI 탐지기, 또 다른 불신과 혼란 부른다",
+      "url": "https://www.kyosu.net/news/articleView.html?idxno=140837",
+      "original": "93% 확률로 AI가 작성한 문장",
+      "conditions": "국민교육헌장 한 문서에 대한 탐지기 출력. 사람이나 문장의 비율이 아님."
+    },
+    "label": "국민교육헌장"
+  },
+  {
+    "id": "charter-other",
+    "sceneId": "results",
+    "side": "right",
+    "anchor": "확률 0%",
+    "value": 0,
+    "unit": "%",
+    "description": "같은 헌장을 다시 검사한 판정",
+    "sourceOrganization": "교수신문",
+    "verification": {
+      "source": "최연구, AI 탐지기, 또 다른 불신과 혼란 부른다",
+      "url": "https://www.kyosu.net/news/articleView.html?idxno=140837",
+      "original": "국민교육헌장을 AI 생성 확률 0%로 판별",
+      "conditions": "다른 탐지기에서 같은 문서를 검사한 사례. 제품명과 실행 시점 미확인."
+    },
+    "label": "같은 글, 다른 검사기"
+  },
+  {
+    "id": "toefl-false-positives",
+    "sceneId": "results",
+    "side": "right",
+    "anchor": "AI 탐지기가 틀릴 수",
+    "value": 61.3,
+    "unit": "%",
+    "description": "비원어민 글 91편을 AI 글로 오판한 비율 · 검사기 7종 평균 (2023)",
+    "sourceOrganization": "스탠퍼드대학교 연구팀",
+    "graphic": "percent",
+    "verification": {
+      "source": "Liang et al., GPT detectors are biased against non-native English writers, Patterns (2023), Figure 1",
+      "url": "https://doi.org/10.1016/j.patter.2023.100779",
+      "original": "average false-positive rate dropping by 49.7% (from 61.3% to 11.6%)",
+      "conditions": "61.3%는 중국 포럼에서 모은 사람이 쓴 TOEFL 원문 91편에 대한 7개 탐지기의 평균 오탐률. 11.6%는 같은 글의 어휘를 ChatGPT로 다듬은 조건. 인터뷰이의 글은 이 연구 표본이 아니다."
+    },
+    "label": "사람이 쓴 TOEFL 글"
+  }
+]

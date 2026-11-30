@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아기들의 재판 · 두 경로</title>
+<link rel="stylesheet" href="dual-path.css">
+</head>
+<body>
+<div class="stage"><canvas role="img" aria-label="아기들의 법정"></canvas></div>
+<div class="cover"><h1 class="sr-only">아기들의 재판</h1><div class="begin-views" role="group" aria-label="이야기를 시작할 관점"><button id="begin" data-start="author">작성자로 시작</button><button data-start="evaluator">평가자로 시작</button></div></div>
+<main id="experience" hidden>
+<canvas class="word-sheet" hidden aria-hidden="true" width="720" height="420"></canvas>
+<div class="views" role="group" aria-label="관점"><button data-view="author" aria-pressed="true">작성자</button><button id="restart" aria-label="아기들의 재판 · 메인 화면으로"><img src="assets/logo.svg" alt=""></button><button data-view="evaluator" aria-pressed="false">평가자</button></div>
+<aside class="photo-result" hidden aria-label="작성자 제공 사진 검사 결과">
+<div class="photo-wheel" role="group" tabindex="0" aria-label="사진 검사 결과, 위아래로 넘기기">
+<div class="photo-slide"><div class="phone-crop"><img src="assets/zerogpt-photo-result.png" alt="트럼프 사진 검사 화면. 96% FAKE"></div></div>
+<div class="photo-slide"><img src="assets/photo-result-edited.jpg" alt="턱시도를 입은 인물의 사진 검사 화면. 1% REAL, 디지털 편집 가능성 99%"></div>
+<div class="photo-slide"><img src="assets/photo-result-fake.jpg" alt="맥주잔을 든 인물의 사진 검사 화면. 99% FAKE"></div>
+</div>
+<div class="photo-controls"><button type="button" aria-label="이전 사진">↑</button><span aria-live="polite" aria-atomic="true"></span><button type="button" aria-label="다음 사진">↓</button></div>
+</aside>
+<div class="scale-actions" role="group" aria-label="저울 위 자료" hidden>
+<button data-scale-action="paper" aria-label="원고 검사"></button>
+<button data-scale-action="folder" aria-label="서류철 열람" aria-haspopup="dialog"></button>
+<button data-scale-action="cloud" aria-label="학생 스트레스 조사 열람" aria-haspopup="dialog"></button></div>
+<article class="reader" tabindex="0" aria-label="장면 본문">
+<section class="recheck-caption" hidden><p></p><small hidden>인터뷰 경험을 바탕으로 재구성</small></section>
+<fieldset class="evidence" hidden><legend>확인할 자료</legend>
+<label><input type="checkbox" checked>초안 비교</label><label><input type="checkbox">AI 활용 범위</label><label><input type="checkbox">연구 기록</label></fieldset>
+<!-- manuscript -->
+<p class="report-recap" hidden></p>
+</article>
+<aside class="service-material" aria-label="서비스 자료" hidden></aside>
+<nav aria-label="장면 이동"><span id="counter" role="status"></span><div class="paging"><button id="prev" disabled>← 이전</button><button id="next">다음 →</button></div>
+<details><summary>자료 보기</summary><div class="links"><a href="story.html">전체 글 읽기</a><a href="story.html#sources">원고 출처</a><a href="research/pilot/results.html">사진 검사 기록</a></div></details></nav>
+</main>
+<dialog class="reading-dialog" aria-labelledby="reading-title">
+<header><h2 id="reading-title"></h2><button type="button" aria-label="닫기" class="reading-close">×</button></header>
+<div class="reading-content"></div>
+</dialog>
+<script type="application/json" id="reference-data"><!-- references --></script>
+<script type="application/json" id="ppl-data"><!-- ppl measurements --></script>
+<script src="ppl-reader.js"></script><script src="scale-records.js"></script><script src="reading-tools.js"></script>
+<script src="vendor/three.global.js"></script><script src="vendor/creative-graphics/toolkit.js"></script><script src="court-character.js"></script><script src="dual-model.js"></script><script src="word-sheet.js"></script><script type="application/json" id="service-data"><!-- service data --></script>
+<script src="service-material.js"></script><script src="photo-wheel.js"></script><script src="dual-path.js"></script>
+</body></html>

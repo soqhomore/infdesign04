@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-30",
+  "browser": "Chromium through Chrome DevTools",
+  "surfaces": ["file:// direct opening", "temporary localhost HTTP server"],
+  "viewport_widths": [320, 390, 1440],
+  "passed": [
+    "Added text and saved a two-line custom phrase without changing the source manuscript",
+    "Pointer gesture moved text by 80px horizontally and 45px vertically",
+    "Resize changed width from 280 to 380px; undo restored 280 and redo restored 380",
+    "Inline text commit preserved line breaks; Escape restored the previous text",
+    "Deleted native text was hidden and remained discoverable and restorable in the layer list",
+    "New frame contained text, line, rectangle, and image records with the correct parent",
+    "Frame duplication copied its four children; delete removed all five records; undo restored all five",
+    "Reload restored frames, child hierarchy, and after-frame ordering",
+    "New elements used separate grid slots and extended their added parent frame when necessary",
+    "Image file addition embedded a PNG data URL and rendered it",
+    "JSON export/import preserved 11 added records, image bytes, hidden rules, and custom 3D caption text",
+    "Default separator toggle made the original header border transparent",
+    "Frame background transparency and border removal retained child text",
+    "3D caption phrase and description visibility changed independently",
+    "Two ArrowRight presses accumulated a 2px move; Escape canceled a subsequent drag",
+    "Story and legacy article additions stayed separate across source switches",
+    "HTML-like edited text was rendered literally, without creating a script element",
+    "Edited full-window preview loaded nodes on both file and HTTP pages with editing handles hidden",
+    "Live preview received subsequent line color changes; its editor link focused the original editor without navigating away",
+    "Added line styles rendered as solid, dashed, or dotted patterns",
+    "Startup enabled element selection and the layer inspector",
+    "320px and 390px toolbars had no horizontal document overflow and all insertion buttons remained at least 44px wide",
+    "24 Node tests and 266 static local reference checks passed"
+  ],
+  "simulation_details": {
+    "drag_resize_and_keyboard": "PointerEvent and KeyboardEvent sequences dispatched through the actual bridge handlers",
+    "file_selection": "Generated PNG File dispatched through the actual image input change handler",
+    "new_window_preview": "Opened through the editor action with its actual opener handshake"
+  },
+  "not_checked": ["Physical mobile touch devices", "Safari", "Browser-native OS file chooser", "Public deployment"]
+}
