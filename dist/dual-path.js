@@ -492,10 +492,11 @@
     for(const node of visibleCaptions()){
       if(node.textContent===previous.get(node))continue;
       for(const animation of node.getAnimations())animation.cancel();
+      const finalQuestion=delta>0 && i===pages.length-1 && node.dataset.paragraph==='26';
       if(!motion.matches)node.animate([
-        {opacity:.5,transform:'translateY(6px)'},
+        {opacity:finalQuestion?0:.5,transform:'translateY(6px)'},
         {opacity:1,transform:'translateY(0)'}
-      ],{duration:260,easing:'cubic-bezier(.2,.7,.3,1)'});
+      ],{duration:260,delay:finalQuestion?750:0,fill:'backwards',easing:'cubic-bezier(.2,.7,.3,1)'});
     }
     reader.scrollTop=0;
     transition();
