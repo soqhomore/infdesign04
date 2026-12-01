@@ -6,7 +6,7 @@
   const viewNames={author:'작성자',evaluator:'평가자'};
   const landscape=matchMedia("(min-width:900px) and (min-aspect-ratio:6/5)");
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  const state={index:0,step:0,page:0,view:'author'};
+  const state={index:0,step:0,page:0,view:'author',request:[]};
   const {stops,frameAt}=DualModel;
   const paragraphs=scenes.map(scene=>[...scene.querySelectorAll('[data-paragraph]')]);
   const originals=paragraphs.map(group=>group.map(p=>p.textContent));
@@ -15,6 +15,13 @@
   let pages=[];
   const sheet=document.querySelector('.word-sheet'), evidence=document.querySelector('.evidence');
   const choices=[...evidence.querySelectorAll('input')];
+  evidence.addEventListener('change',()=>{
+    state.request=choices.filter(choice=>choice.checked).map(choice=>choice.value);
+  });
+  function resetRequest(){
+    state.request=[];
+    for(const choice of choices)choice.checked=false;
+  }
   const photoWheel=createPhotoWheel(document.querySelector('.photo-result'));
   const material=document.querySelector('.service-material');
   const service=createServiceMaterial(material,reader,landscape);
@@ -24,6 +31,38 @@
   const actions=document.querySelector('.scale-actions');
   const controls=[...actions.querySelectorAll('button')];
   const readRecords=new Set();
+  const meeting=document.querySelector('.meeting-reader');
+  const meetingRead=new Set();
+  let meetingSelection=null;
+  const questionList=meeting.querySelector('.meeting-questions');
+  for(const [key,item] of Object.entries(meetingQuestions)){
+    const button=document.createElement('button');
+    button.type='button';button.textContent=item.title;button.dataset.question=key;
+    button.setAttribute('aria-haspopup','dialog');
+    button.onclick=()=>{
+      meetingSelection=key;
+      meetingRead.add(key);
+      updateMeeting();
+      draw(0);
+      reading.meetingQuestion(button,key);
+    };
+    questionList.append(button);
+  }
+  const caseButton=meeting.querySelector('.meeting-case');
+  caseButton.onclick=()=>{meetingRead.add('gibson');updateMeeting();reading.record(caseButton,gibsonCase,true);};
+  function updateMeeting(){
+    meeting.hidden=scenes[state.index].id!=='meeting';
+    if(meeting.hidden)return;
+    meeting.querySelector('p').textContent=state.view==='author'
+      ? '연구는 팀원들과 함께 진행했다. 주제를 정하고, 무엇이 유용할지 논의하고, 어떤 주장을 할지 결정했다.'
+      : '초안과 수정본을 대조하면 어느 문장이 바뀌었는지 볼 수 있다. 방법을 선택한 이유나 팀에서 맡은 일을 알려면 그에 맞는 설명이 더 필요할 수 있다.';
+    for(const button of questionList.children){
+      const key=button.dataset.question;
+      button.setAttribute('aria-pressed',String(meetingSelection===key));
+      button.dataset.read=String(meetingRead.has(key));
+    }
+    caseButton.dataset.read=String(meetingRead.has('gibson'));
+  }
   function placeScaleControls(){
     if(actions.hidden || !model)return;
     for(const button of controls){
@@ -40,7 +79,7 @@
     if(actions.hidden)return;
     const beat=page.step-firstScale;
     for(const b of controls){
-      b.hidden=b.dataset.scaleAction==='paper'?beat!==0:beat<2 || beat>5;
+      b.hidden=b.dataset.scaleAction==='paper'?beat!==0:b.dataset.scaleAction==='report'?beat<1 || beat>5:beat<2 || beat>5;
     }
     placeScaleControls();
   }
@@ -49,7 +88,8 @@
     if(!b || reading.isOpen())return;
     switch(b.dataset.scaleAction){
       case 'paper': go(1);next.focus({preventScroll:true});break;
-      case 'folder': reading.folder(b,readRecords);break;
+      case 'folder': reading.folder(b,readRecords,state.request,state.step-firstScale===5?'history':null);break;
+      case 'report': reading.record(b,scaleRecords.report);break;
       case 'cloud': reading.record(b,scaleRecords.cloud);break;
     }
   });
@@ -77,7 +117,7 @@
     const textOpacity=Math.min(assembly,Math.max(0,1-Math.abs(route-classificationIndex)));
     const classification=textOpacity>0 && material.hidden;
     const column=wide || classification ? .52 : 1;
-    const cameraMoving=model?.draw(route,side,Math.max(.05,Math.min(.6,covered)),column,load,choices.map(c=>c.checked),position!==travel.to && travel.to<travel.from?-1:1,departurePhase,ending,gesture,linkReveal,recheck,deskFocus,laps,celebration,wide && !material.hidden,workTime,knotAmount,cameraDt,opening,route===leverIndex?position-firstScale:null);
+    const cameraMoving=model?.draw(route,side,Math.max(.05,Math.min(.6,covered)),column,load,choices.map(choice=>state.request.includes(choice.value)),position!==travel.to && travel.to<travel.from?-1:1,departurePhase,ending,gesture,linkReveal,recheck,deskFocus,laps,celebration,wide && !material.hidden,workTime,knotAmount,cameraDt,opening,route===leverIndex?position-firstScale:null,motion.matches,meetingSelection);
     placeScaleControls();
     sheet.hidden=!classification;
     if(classification) {
@@ -194,6 +234,25 @@
     node.replaceChildren(fragment);
     decorate();
   }
+  // Parallel lines share manuscript sentence boundaries, so switching viewpoints
+  // keeps the same reading position. Student scenes and interview quotes use the original.
+  const reviewerLines={
+    1:['논문을 펼쳐 학생들이 어떤 질문에서 출발했는지 읽는다.','그 질문에 맞는 방법을 골랐는지 살펴본다.','결과를 설명하는 문단에서 근거와 주장을 대조한다.','팀 안에서 누가 어떤 판단을 했는지는 글만으로 알기 어렵다.'],
+    2:['팀이 함께 쓴 논문이다.','연구 주제와 방법은 본문에서 읽을 수 있다.','문헌 검색이나 번역에 어떤 도움을 받았는지는 따로 설명을 들어야 한다.','먼저 글에서 확인할 수 있는 부분을 살핀다.'],
+    4:['AI 검사 결과를 함께 제출한 경험을 이야기한 학생이 있다.'],
+    6:['이 학생은 과제를 낼 때 검사를 요구받은 적이 있다고 했다.','검사를 반복하다 그만둔 이유를 이렇게 설명했다.'],
+    8:['학생이 전한 교수의 말에는 작성 과정을 설명할 여지가 있었다.','어떤 기록을 살펴볼지는 그 말에 담겨 있지 않았다.','초안을 읽으면 바뀐 표현을 찾을 수 있다.','표현을 바꾼 이유까지 알 수 있을까.'],
+    9:['학생에게 무엇을 설명해 달라고 할지 정한다.','초안에서 찾고 싶은 대목은 어디인가.','팀의 결정이라면 어떤 논의가 있었는지 물을 수 있다.','문장의 변화라면 두 판본을 대조할 수 있다.','요청 하나에도 학생은 해당 기록을 찾아야 한다.','어디까지 확인하면 충분한지 판단할 일도 남는다.'],
+    10:['AI 탐지기가 틀릴 수 있다는 점은 결과를 읽을 때도 고려해야 한다.'],
+    12:['같은 글에도 도구마다 다른 결과가 나왔다.','이 수치를 개별 학생의 논문에는 어떻게 적용할 수 있을까.','보고서가 무엇을 측정하는지부터 읽어 본다.','점수만으로 학생이 맡은 일을 알기는 어렵다.'],
+    13:['수정된 원고에는 학생이 마지막에 고른 표현이 남는다.','뜻을 분명히 하려고 고쳤는지, 검사 결과를 보고 고쳤는지는 적혀 있지 않다.','검사와 수정을 함께 제공하는 서비스도 있다.','그 서비스를 살펴보면 다시 검사하기까지의 순서를 알 수 있다.'],
+    14:['평가자가 처음 읽는 것은 완성된 글이다.','어떤 표현에 표시가 붙었는지 알아도 그 주장을 누가 제안했는지는 별개의 질문이다.'],
+    16:['학생이 연구 방법을 이해하고 있는지 살펴볼 때는 논문에 적힌 근거부터 읽는다.','팀에서 맡은 일을 알려면 다른 설명이 필요하다.','AI를 어디에 썼는지도 물어볼 수 있다.','어떤 질문이 남았는지에 따라 확인할 자료가 달라진다.'],
+    17:['지금 더 알고 싶은 것은 무엇인가.'],
+    18:['도구를 썼는지와 어디에 썼는지는 서로 다른 질문이다.','번역에 도움을 받았다면 학생이 원문의 뜻을 어떻게 확인했는지 물을 수 있다.','AI 의심 점수에는 그 답이 담겨 있지 않다.'],
+    23:['다시 논문에서 연구 방법을 설명한 문단을 펼친다.','방법을 선택한 이유가 궁금하다면 그 대목을 짚어 물을 수 있다.','초안과 설명을 받으면 본문의 근거와 대조한다.','팀의 역할이 여전히 궁금하다면 질문도 그 부분으로 좁힌다.','더 살펴볼 부분과 이미 답을 얻은 부분을 구분해 둔다.']
+  };
+  const reviewerCaptions=new Map();
   // Whole student accounts and the first-person passages within shared narration.
   const studentParagraphs=new Set([1,2,3,5,7,9,10,12,13,21,23]);
   const studentPassages={
@@ -237,6 +296,10 @@
     for(const [index,group] of paragraphs.entries()) {
       const first=stops.indexOf(index), last=stops.lastIndexOf(index);
       const peak=Math.max(...stops.slice(first,last+1).map((_,i)=>captionStrength(first+i)));
+      if(scenes[index].id==='meeting'){
+        result.push({index,step:first,captions:[]});
+        continue;
+      }
       const chapter=[];
       let captions=[], count=0;
       function finish() {
@@ -269,6 +332,13 @@
         for(const segment of segments){
           if(pieces.length && /^\s*\[\d+\]\s*$/.test(segment)) pieces[pieces.length-1]+=segment;
           else pieces.push(segment);
+        }
+        if(reviewerLines[number]){
+          let end=0;
+          reviewerCaptions.set(number,pieces.map((piece,i)=>{
+            const start=end;end+=piece.length;
+            return {start,end,text:reviewerLines[number][i] || piece.trim()};
+          }));
         }
         let offset=0;
         for(const piece of pieces) {
@@ -353,29 +423,38 @@
       p.hidden=!card;
       if(card){
         const source=originals[state.index][n];
-        setCaption(p,source,card,captionStrength(state.step));
+        const reviewer=state.view==='evaluator';
+        const lines=reviewer && reviewerCaptions.get(Number(p.dataset.paragraph));
+        if(lines){
+          const copy=lines.filter(line=>line.start<card.end && line.end>card.start).map(line=>line.text).join(' ');
+          p.textContent=copy;
+          reading.decorate(p,Number(p.dataset.paragraph),copy,0,copy.length);
+          return;
+        }
+        setCaption(p,source,card,reviewer?0:captionStrength(state.step));
         if(state.view==='evaluator') veilStudentVoice(p,source,card);
       }
     });
+    updateMeeting();
     const beat=page.beat || 0;
 
     const caption=document.querySelector('.recheck-caption');
     const lines=state.view==='author'
-      ? ['', '내가 넣어 본 사진에는 96% FAKE가 찍혔다. 사진에서 저런 결과가 나오는데, 내 글에 찍힌 숫자는 얼마나 믿을 수 있을까. 그래도 내 글은 한 번 더 확인해 보기로 했다.', '학술적인 표현이라서 높게 나왔나. 이 말을 좀 더 쉽게 써 보자.', '쉬운 말로 바꿨더니 이번엔 너무 포괄적이란다. 또 높다.', '고치고, 올라가고, 다시 내려오고. 이제는 결과를 보기도 전에 고칠 말부터 찾는다.']
-      : ['', '작성자가 보관한 사진 검사 화면에는 96% FAKE가 찍혀 있다. 글을 검사했던 도구와는 다른 판정이다.', '학술적인 표현을 쓴 원고에 높은 판정이 찍혔다.', '쉬운 말로 바꾼 원고에도 높은 판정이 찍혔다.', '저울이 내려갈 때마다 아래층 검사대에 결과지가 한 장씩 쌓였다.'];
+      ? ['', '내가 넣어 본 사진에는 96% FAKE가 찍혔다. 사진에서 저런 결과가 나오는데, 내 글에 찍힌 숫자는 얼마나 믿을 수 있을까. 그래도 내 글은 한 번 더 확인해 보기로 했다.', '제출 전에 글을 여러 번 검사했다.', '뜻을 더 정확하게 전하려고 고친 부분도 있었다.', '검사 결과가 신경 쓰여 다시 고친 부분도 있었다.']
+      : ['', '작성자가 보관한 사진 검사 화면에는 96% FAKE가 찍혀 있다. 글을 검사했던 도구와는 다른 판정이다.', '수정 전후의 원고를 받는다면 같은 대목을 비교할 수 있다.', '원고에서 어떤 표현이 바뀌었는지 살펴본다.', '검사 점수가 달라졌다는 사실만으로는 무엇이 바뀌었는지 알기 어렵다.'];
     caption.hidden=!beat;
     caption.querySelector('p').textContent=lines[beat];
-    caption.querySelector('small').hidden=beat!==2;
+    const positionLabel=caption.querySelector('.recheck-position');
+    positionLabel.hidden=beat<2;
+    positionLabel.textContent=['','','작성자 · 원고 수정','중앙 검사 장치 · 수정 원고','평가자 · 원고와 검사 결과지'][beat];
+    const revisionLink=caption.querySelector('.revision-link');
+    revisionLink.hidden=beat!==4;
+    revisionLink.onclick=()=>reading.folder(revisionLink,readRecords,state.request,'history');
     const excerpt=page.captions.map(c=>originals[state.index][c.n].slice(c.start,c.end)).join(' ');
     tangled=excerpt.includes('막막');
     service.show(page.material);
     recap.hidden=!page.recap;
-    const line=caption.querySelector('p');
     photoWheel.show(beat===1);
-    if(beat===2){
-      const phrase=state.view==='author'?'높게 나왔나':'높은 판정';
-      reading.mark(line,phrase,reading.link('falsePositive',phrase));
-    }
     const overview=state.index===scenes.length-1;
     const last=state.page===pages.length-1;
     for(const b of views) {
@@ -386,9 +465,14 @@
       else b.setAttribute('aria-pressed',String(overview || b.dataset.view===state.view));
     }
     evidence.hidden=!page.evidence;
+    if(page.evidence){
+      evidence.querySelector('.request-caption').textContent=state.view==='evaluator'
+        ? '연구 방법을 정할 때 학생이 보탠 의견을 더 알고 싶다면, 그 부분의 초안과 설명을 요청할 수 있다.'
+        : '초안을 요청받으면 여러 판본에서 해당 대목을 찾아야 한다. 팀이 정한 내용과 자신이 제안한 내용도 구분해야 한다.';
+    }
     const id=scenes[state.index].id, following=pages[state.page+1];
     next.textContent=id==='lever'?'다음 →':beat===2 ? '고쳐서 다시 올라가기' : beat===3 ? '다시 반복하기' : id==='classification' && following?.index!==state.index ? '작성 과정 확인'
-      : id==='lever' && following?.index===state.index && page.step===stops.indexOf(state.index) && following.step!==page.step && choices.some(c=>c.checked) ? '자료 놓기' : '다음 →';
+      : '다음 →';
     showScale(page);
     prev.disabled=state.page===0;
     next.disabled=last;
@@ -419,10 +503,10 @@
   document.fonts.ready.then(()=>{words.refresh();if(!experience.hidden) { paginate(); transition(true); }});
 
   function startAgain(view) {
-    readRecords.clear();
+    readRecords.clear();meetingRead.clear();meetingSelection=null;
     photoWheel.reset();
     Object.assign(state,{view,page:0,step:pages[0].step,index:pages[0].index});
-    for(const choice of choices) choice.checked=choice.defaultChecked;
+    resetRequest();
     document.querySelector('nav details').open=false;
     reader.scrollTop=0;
     update();
@@ -473,9 +557,9 @@
     const choice=event.target.closest('[data-start]');
     if(!choice || flying) return;
     const from=model?.cameraShot();
-    readRecords.clear();
+    readRecords.clear();meetingRead.clear();meetingSelection=null;
     photoWheel.reset();
-    for(const c of choices)c.checked=c.defaultChecked;
+    resetRequest();
     document.querySelector('nav details').open=false;
     reader.scrollTop=0;
     pages=[];

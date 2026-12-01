@@ -48,7 +48,7 @@ function createReadingTools(pause,resume,subjectBounds){
     }
     const cite=document.createElement('cite');cite.textContent=items[0].verification.source;body.append(cite);
   }
-  function record(trigger,item){
+  function record(trigger,item,sourceLink=false){
     open('detail',item.title,trigger);
     if(item.value){
       const value=document.createElement('strong');
@@ -56,14 +56,52 @@ function createReadingTools(pause,resume,subjectBounds){
     }
     paragraph(item.excerpt);
     const cite=document.createElement('cite');cite.textContent=item.note;body.append(cite);
+    if(sourceLink && item.url){
+      const a=document.createElement('a');a.href=item.url;a.textContent='기사 읽기';
+      a.target='_blank';a.rel='noopener noreferrer';cite.append(' · ',a);
+    }
   }
-  function folder(trigger,read){
+  function appendRevisionPair(leaf,pair){
+    const columns=document.createElement('div');
+    columns.className='revision-pair';
+    for(const [label,version] of [['수정 전',pair.before],['수정 후',pair.after]]){
+      const column=document.createElement('div'),heading=document.createElement('h4');
+      heading.textContent=label;
+      const passage=document.createElement('p');
+      for(const part of version.segments){
+        if(part.changed){
+          const mark=document.createElement('mark');
+          mark.textContent=part.text;passage.append(mark);
+        }else passage.append(part.text);
+      }
+      column.append(heading,passage);
+      if(version.result){
+        const result=document.createElement('p');
+        result.textContent='이 판본의 검사 결과 · '+version.result;column.append(result);
+      }
+      columns.append(column);
+    }
+    leaf.append(columns);
+    if(pair.authorReason){
+      const reason=document.createElement('p');
+      reason.textContent='작성자가 밝힌 수정 이유 · '+pair.authorReason;leaf.append(reason);
+    }
+  }
+  function meetingQuestion(trigger,key){
+    const item=meetingQuestions[key];
+    if(key==='revision' && manuscriptRevisionPair){
+      open('detail',item.title,trigger);
+      appendRevisionPair(body,manuscriptRevisionPair);
+      paragraph('두 판본은 표현의 변화를 보여준다. 아이디어를 처음 낸 사람까지 알기는 어렵다.');
+    }else record(trigger,item);
+  }
+  function folder(trigger,read,requested=[],initialKey=null){
     open('detail','작업 과정 서류철',trigger);
     const book=document.createElement('div'),index=document.createElement('div'),leaves=document.createElement('div');
     book.className='record-book';index.className='book-index';leaves.className='book-leaves';
     index.setAttribute('role','tablist');index.setAttribute('aria-label','자료 색인');
     book.append(index,leaves);body.append(book);
-    const keys=['draft','history','usage','calendar'];
+    const keys=[...new Set([...requested,'draft','history','usage','calendar'])];
     let current=-1;
     function select(i){
       if(i===current)return;
@@ -86,12 +124,26 @@ function createReadingTools(pause,resume,subjectBounds){
       tab.setAttribute('aria-controls',leaf.id);
       const heading=document.createElement('h3');
       heading.textContent=item.title.split(' · ').at(-1);leaf.append(heading);
+      const pair=key==='history' && manuscriptRevisionPair;
+      if(pair){
+        heading.textContent='같은 대목에서 바뀐 표현';
+        appendRevisionPair(leaf,pair);
+        index.append(tab);leaves.append(leaf);return;
+      }
+      if(requested.includes(key)){
+        const task=document.createElement('p');
+        task.textContent='요청에 따른 작업 · '+requestTasks[key];leaf.append(task);
+      }
       if(item.value){
         const value=document.createElement('strong');value.className='detail-number';
         value.textContent=item.value;leaf.append(value);
       }
       const copy=document.createElement('p'),note=document.createElement('cite');
-      copy.textContent=item.excerpt;note.textContent=item.note;leaf.append(copy,note);
+      if(key!=='research'){
+        copy.textContent=(item.paragraph?'작성자의 설명 · ':'')+item.excerpt;
+        leaf.append(copy);
+      }
+      note.textContent=item.note;leaf.append(note);
       index.append(tab);leaves.append(leaf);
     });
     index.addEventListener('keydown',e=>{
@@ -99,7 +151,7 @@ function createReadingTools(pause,resume,subjectBounds){
       if(!(e.key in destinations))return;
       e.preventDefault();select(destinations[e.key]);index.children[current].focus();
     });
-    select(0);
+    select(Math.max(0,keys.indexOf(initialKey)));
   }
   function term(key,trigger){
     open('term',terms[key][0],trigger);paragraph(terms[key][1]);
@@ -148,5 +200,5 @@ function createReadingTools(pause,resume,subjectBounds){
     origin?.focus({preventScroll:true});origin=null;resume();
   });
   window.addEventListener('resize',place);
-  return {decorate,mark,link,record,folder,isOpen:()=>dialog.open};
+  return {decorate,mark,link,record,folder,meetingQuestion,isOpen:()=>dialog.open};
 }

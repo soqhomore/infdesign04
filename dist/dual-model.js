@@ -566,7 +566,30 @@
     box(.34,.09,.034,0,.21,.003,signal);
     for(let j=0;j<3;j++)box(.21-.03*j,.018,.012,0,.055-j*.075,.020,ink);
     const report=mesh(structure,scaleProps);
-    const repeatReport=mesh(structure,scaleProps);
+    report.name='scale-result';
+    const reportEdge=new T.LineLoop(new T.BufferGeometry().setFromPoints([
+      [-.19,-.34,.023],[.19,-.34,.023],[.19,.34,.023],[-.19,.34,.023]
+    ].map(v=>new T.Vector3(...v))),folderEdge.material);
+    report.add(reportEdge);
+    // A short folded sheet with one header row for each requested kind of record.
+    structure=new Soup();
+    box(.84,.54,.035,0,0,0,sheet);
+    const requestSheet=mesh(structure,scaleGroup);
+    requestSheet.name='confirmation-request';
+    structure=new Soup();
+    box(.84,.24,.032,0,-.12,0,shade);
+    const flap=mesh(structure,requestSheet);
+    flap.rotation.x=-.32;
+    const requestMarks=[0,1,2].map(i=>{
+      structure=new Soup();
+      box(.05,.04,.014,-.32,.21-i*.074,.024,signal);
+      box(.50-i*.08,.022,.014,-.01,.21-i*.074,.024,ink);
+      return mesh(structure,requestSheet);
+    });
+    structure=new Soup();
+    rod([.15,-.18,.045],[.28,.22,.055],.021,ink);
+    rod([.25,.14,.054],[.28,.22,.055],.025,signal);
+    const reviewPen=mesh(structure,report);
     const scaleAnchors={};
     const bounds=new T.Box3().setFromObject(court);
     for(const {object} of paths) bounds.expandByObject(object);
@@ -657,6 +680,11 @@
     manuscript.tri([.113,.264,.039],[.228,.151,.039],[.228,.264,.054],C(0xcac9bf),8,.9);
     manuscript.quad([.105,.264,.041],[.11,.264,.041],[.228,.146,.041],[.228,.14,.041],shade,8,.9);
     const paper=mesh(manuscript);
+    // A single excerpt slip represents the author's account opened in the panel.
+    structure=new Soup();
+    box(.28,.38,.012,.43,-.06,.012,stone);
+    for(let row=0;row<3;row++)box(.18-row*.025,.009,.006,.43,.04-row*.04,.022,ink);
+    const readingSlip=mesh(structure,paper);
     structure=new Soup();
     box(.17,.12,.009,.12,-.16,.06,signal);
     box(.11,.012,.012,.12,-.15,.068,sheet);
@@ -727,10 +755,14 @@
       cameraPose.copy(cameraTarget);cameraVelocity.set(0,0,0,0);
       return false;
     }
-    function draw(position,side,covered,column=1,load=0,selected=[true,false,false],direction=1,departurePhase=0,ending=0,gesture=0,linkReveal=0,recheck=0,deskFocus=0,laps=0,celebration=0,centerDocument=false,workTime=0,knotAmount=0,cameraDt=null,introShot=null,scaleBeat=null) {
+    function draw(position,side,covered,column=1,load=0,selected=[true,false,false],direction=1,departurePhase=0,ending=0,gesture=0,linkReveal=0,recheck=0,deskFocus=0,laps=0,celebration=0,centerDocument=false,workTime=0,knotAmount=0,cameraDt=null,introShot=null,scaleBeat=null,reducedMotion=false,meetingQuestion=null) {
       const inScale=scaleBeat!==null;
       const beat=scaleBeat??0;
       resultTab.visible=inScale && beat>=.72;
+      const hasRequest=selected.some(Boolean);
+      const approachRequest=hasRequest && !introShot && position>lever-.8 && position<lever;
+      const framing=approachRequest?smooth((position-lever+.8)/.33):0;
+      const review=inScale?smooth((laps-3.78)/.22):0;
       const collect=smooth((beat-5.2)/.3);
       if(inScale){
         departurePhase=smooth((beat-2.60)/.40)+2*smooth((beat-5.5)/.5);
@@ -738,6 +770,10 @@
       }
       const distance=distanceAt(position);
       const phase=clamp(position-finale+1), joined=phase>=.62;
+      // Match the two existing landings in a shared reading shot. The route
+      // coordinates and the position used to enter court stay unchanged.
+      const spread=smooth(1-Math.abs(position-ids.indexOf('meeting'))/.68);
+      const inset=spread*(pose(ids.indexOf('meeting'),1).x-.92);
       const active=side<0?-1:1;
       const {approach,placement,release}=submissionPose(position,gesture);
       const close=approach>.001;
@@ -750,6 +786,10 @@
       for(const path of paths) path.object.visible=inScale || !!introShot || phase>=.74 || rigFocus>.25 || path.side===visibleLane;
       author.visible=paper.visible=inScale || joined || active===-1 || close || loopShot>.01 || deskFocus>.01 || cause>.5;
       evaluator.visible=(inScale || joined || active===1) && approach<.5 && deskFocus<.5;
+      if(approachRequest || spread>0){
+        author.visible=evaluator.visible=paper.visible=true;
+        for(const path of paths)path.object.visible=true;
+      }
       court.visible=phase>.26;
       courtroomPeople.visible=ending>.025;
       if(courtroomPeople.visible && !courtroomPeople.children.length) seatCourt();
@@ -839,14 +879,25 @@
         return {point,yaw,walk};
       }
       const writer=actorMotion(-1), reviewer=actorMotion(1);
+      // Keep each landing under its reader while its flight turns outward.
+      // This leaves one clear edge per lane in the shared close-up.
+      for(const {side:sign,object} of paths){
+        const foot=sign<0?writer.point:reviewer.point;
+        const yaw=sign*Math.PI*spread;
+        const c=Math.cos(yaw),s=Math.sin(yaw);
+        object.rotation.y=yaw;
+        object.position.set(foot.x*(1-c)-foot.z*s-sign*inset,0,foot.z*(1-c)+foot.x*s);
+      }
       const facing=smooth((phase-.51)/.11);
       const turnTowards=(yaw,target)=>yaw+Math.atan2(Math.sin(target-yaw),Math.cos(target-yaw))*facing;
       const walk=writer.walk, pathTurn=turnTowards(writer.yaw,.78);
       const deskTurn=blendYaw(pathTurn,-Math.PI/2,deskFocus);
-      const authorTurn=blendYaw(deskTurn,outward*2.05,atWork);
+      const authorTurn=blendYaw(blendYaw(deskTurn,outward*2.05,atWork),Math.PI/2,spread);
 
       author.position.set(writer.point.x-.56*deskFocus+.72*outward*atWork+.25*approach,writer.point.y+act.jump,writer.point.z+.55*atWork);
       evaluator.position.set(reviewer.point.x+deskSide*.46*act.offer,reviewer.point.y,reviewer.point.z);
+      author.position.x+=inset;
+      evaluator.position.x-=inset;
       const scanFeed=retry?.feed ?? (smooth((departurePhase-.88)/.12)*(1-smooth((departurePhase-2)/.12)));
       author.position.x-=.32*scanFeed;
       const bookOffset=new T.Vector3(.065*(1-age),0,.45-.16*age).applyAxisAngle(upAxis,authorTurn);
@@ -869,7 +920,7 @@
       receivingHand.rotation.y=paper.rotation.y;
       receivingHand.position.set(.30+.13*(1-release),.075,.01).applyAxisAngle(upAxis,paper.rotation.y).add(paper.position);
       const opening=Math.max(act.offer*.8,act.meet,release*.68,revision.hold*.98);
-      coverLeaf.rotation.y=-opening*2.6;
+      coverLeaf.rotation.y=-Math.max(opening,spread)*2.6;
       paper.position.lerp(new T.Vector3(0,(author.position.y+evaluator.position.y)/2+.65,
         (author.position.z+evaluator.position.z)/2+.08),act.meet);
       paper.rotation.x=lerp(paper.rotation.x,-1.03,act.meet);
@@ -877,6 +928,14 @@
       paper.position.lerp(pageRest,onTable);
       paper.rotation.x=lerp(paper.rotation.x,-Math.PI/2,onTable);
       paper.rotation.y=blendYaw(paper.rotation.y,Math.atan2(-.36*outward,.43),onTable);
+      if(spread>0){
+        paper.position.x=lerp(paper.position.x,author.position.x+.65,spread);
+        paper.position.y=lerp(paper.position.y,author.position.y+.92,spread);
+        paper.position.z=lerp(paper.position.z,author.position.z+.22,spread);
+        paper.rotation.x=lerp(paper.rotation.x,-.92,spread);
+        paper.rotation.y=blendYaw(paper.rotation.y,0,spread);
+      }
+      readingSlip.visible=spread>.98 && !!meetingQuestion;
       const marks=position>work?3:clamp((workTime-.59)/.39)*3;
       notes.forEach((line,i)=>{
         line.visible=marks>i;
@@ -891,10 +950,14 @@
       const row=Math.min(2,Math.floor(marks));
       pencil.position.set(-.06+.18*(marks-row),.075-.052*row,.05);
       if(revision.hold>0) pencil.position.set(revision.x,revision.y,.050+revision.lift);
+      if(inScale && retry?.editing && laps<3.78){
+        pencil.visible=true;pencil.scale.setScalar(1);
+        pencil.position.set(.03+retry.stroke*.09,.04,.065);
+      }
       if(evaluator.visible){
         const hand=new T.Vector3(.21,0,.035).applyQuaternion(paper.quaternion).add(paper.position).sub(evaluator.position);
         const turn=inScale?blendYaw(-.45,-Math.PI/2,smooth(beat-4)):blendYaw(turnTowards(reviewer.yaw,-.78),deskSide*Math.PI/2,act.offer);
-        professor.animate(reviewer.walk,turn,hand,0,0,age,false,
+        professor.animate(reviewer.walk,blendYaw(turn,-Math.PI/2,spread),hand,0,0,age,false,
           {...act,hesitate:inScale?smooth(beat-.55)*(1-collect):act.hesitate,stampRest:stampRest.clone().sub(evaluator.position).applyAxisAngle(upAxis,-turn)});
       }
       const revisionsMade=Math.floor(laps)+(laps%1>=.085?1:0);
@@ -927,7 +990,7 @@
       scanner.visible=inScale || visibleLane===-1 || phase>=.74;
       scanLine.visible=departing && scanFeed>.02;
       scanLine.position.set(0,.33,lerp(-.15,.16,scanFeed));
-      receipts.forEach((slip,i)=>slip.visible=departurePhase>=1 && i<1+Math.floor(laps));
+      receipts.forEach((slip,i)=>slip.visible=!inScale && departurePhase>=1 && i<1+Math.floor(laps));
       [author,evaluator].forEach((actor,i)=>{
         const shadow=shadows[i];
         shadow.visible=actor.visible;
@@ -954,6 +1017,17 @@
         const deckDepth=smooth(riding/.24);
         for(const shadow of (retry?[shadows[0]]:shadows)) shadow.position.addScaledVector(foreground,deckDepth);
         for(const object of (retry?[author,paper]:[author,evaluator,paper])) object.position.addScaledVector(foreground,deckDepth*1.12);
+      }
+      requestSheet.visible=hasRequest && (inScale || approachRequest) && collect<1;
+      if(requestSheet.visible){
+        const progress=inScale || reducedMotion?1:smooth((position-lever+.44)/.39);
+        const start=platforms[1].plate.position.clone().add(new T.Vector3(-.45,.90,.39));
+        const end=platforms[0].plate.position.clone().add(new T.Vector3(.52,.19,.56));
+        requestSheet.position.copy(start).lerp(end,progress);
+        requestSheet.position.y+=.80*Math.sin(Math.PI*progress);
+        requestSheet.rotation.set(lerp(-.18,-1.05,progress),0,lerp(.08,-.12,progress));
+        requestSheet.scale.setScalar(1-collect);
+        requestMarks.forEach((mark,i)=>mark.visible=selected[i]);
       }
       scaleProps.visible=inScale;
       if(inScale){
@@ -982,19 +1056,32 @@
         report.visible=receive>.005 && collect<1;
         report.position.copy(intake).lerp(new T.Vector3(right.x-.41,right.y+.87,right.z+.22),receive);
         report.rotation.x=-.48;report.scale.setScalar(receive*(1-collect));
-        const reissued=smooth((laps-.60)/.12);
-        repeatReport.visible=reissued>.005 && collect<1;
-        if(repeatReport.visible){
-          repeatReport.position.copy(intake).lerp(report.position,reissued);
-          repeatReport.position.x+=.065*reissued;
-          repeatReport.position.y+=.055*reissued;
-          repeatReport.rotation.x=report.rotation.x;
-          repeatReport.scale.setScalar(reissued*(1-collect));
+        // Sample the existing lap, including when it is retraced or paused.
+        const lap=laps>=4?1:laps%1;
+        const insert=smooth((lap-.48)/.14);
+        const withdraw=smooth((lap-.74)/.18);
+        const recheck=insert*(1-withdraw)*(1-collect);
+        const staticIntake=reducedMotion && beat===4;
+        const intakeWorld=intake.clone().add(foreground);
+        paper.position.lerp(intakeWorld,staticIntake?1:recheck);
+        const reviewPage=new T.Vector3(right.x+.34,right.y+.91,right.z+.34).add(foreground);
+        paper.position.lerp(reviewPage,review*(1-collect));
+        paper.rotation.x=lerp(paper.rotation.x,-.45,review*(1-collect));
+        paper.rotation.y=lerp(paper.rotation.y,0,review*(1-collect));
+        if(laps>0 && !staticIntake){
+          const issue=smooth((lap-.64)/.17);
+          // Withdraw the previous result before the same slip is issued again.
+          if(lap>=.64)report.position.lerp(intake,1-issue);
+          const visibility=lap<.64?1-smooth((lap-.48)/.16):issue;
+          report.scale.multiplyScalar(visibility);
         }
+        reviewPen.rotation.z=review*.52;
+        reportEdge.visible=receive===1 && report.scale.x>.98 && report.position.x>right.x-.55;
+        scaleAnchors.report=reportEdge.visible?report.position:null;
         scaleAnchors.paper=beat<.01?point.clone().sub(foreground):null;
         scaleAnchors.folder=folderEdge.visible?folder.position.clone().add(new T.Vector3(0,.13,0)):null;
       }else{
-        scaleAnchors.paper=scaleAnchors.folder=null;
+        scaleAnchors.paper=scaleAnchors.folder=scaleAnchors.report=null;
       }
       cloud.visible=worry>.005 && author.visible && (inScale || active<0 || loopShot>.5);
       if(cloud.visible){
@@ -1073,24 +1160,36 @@
       let y=overviewPan(lerp(focus.y+.35,.82+1.85*chamber,closeUp),center.y)-clearance;
       let z=overviewPan(lerp(focus.z,-3.45,chamber),center.z);
       let shotHeight=height;
+      if(approachRequest){
+        const both=Math.max((armLength*2+3.8)/(aspect*.88),12/(1-covered));
+        x=lerp(x,0,framing);
+        z=lerp(z,bz,framing);
+        y=lerp(y,by+1.15-both*covered*.40/Math.cos(elevation),framing);
+        shotHeight=lerp(shotHeight,both,framing);
+      }
       if(inScale){
         const wideShot=smooth(beat-4);
         const span=armLength*2+3.8;
         const tiltRoom=12.0+10.2*Math.sin(angle)/Math.sin(tipped);
         const both=Math.max(span/(aspect*.88),tiltRoom/(1-covered));
         shotHeight=lerp(both,both*1.16,wideShot);
-        const near=smooth((beat-1.3)/1.35)*(1-.56*smooth((beat-3)/.55))*(1-smooth(beat-4));
-        const pan=panAt(-1,angle);
-        shotHeight=lerp(shotHeight,Math.max(6.7,5/aspect),near);
-        x=lerp(0,pan.x+.65,near);z=lerp(bz,pan.z,near);
-        y=lerp(by+1.15,pan.y+.95,near)-shotHeight*covered*.40/Math.cos(elevation);
-        const roundTrip=smooth((beat-2.8)/.50)*(1-smooth((beat-5)/.5));
-        const neutral=panAt(-1,0);
-        x=lerp(x,(neutral.x+lower.x)/2-.65,roundTrip);
-        z=lerp(z,(neutral.z+lower.z)/2,roundTrip);
-        const travelHeight=Math.max(12.8/(1-covered),5.8/aspect);
-        y=lerp(y,(neutral.y+lower.y)/2+.9-travelHeight*covered*.4/Math.cos(elevation),roundTrip);
-        shotHeight=lerp(shotHeight,travelHeight,roundTrip);
+        // Follow the receiving pan through the tilt, then widen for the next pass.
+        const near=smooth(beat-1)*(1-smooth((beat-3)/.65));
+        const framing=Math.max(near,review*(1-collect));
+        const subject=panAt(1,angle);
+        const detailHeight=Math.max(5.9,4.8/aspect);
+        x=lerp(0,subject.x-.12,framing);
+        z=lerp(bz,subject.z,framing);
+        shotHeight=lerp(shotHeight,detailHeight,framing);
+        y=lerp(by+1.15,subject.y+.95,framing)-shotHeight*covered*.40/Math.cos(elevation);
+      }
+      if(spread>0){
+        const detail=Math.max(4.8,3.5/aspect);
+        const horizontalRoom=canvas.clientWidth>=900 && aspect>=1.2;
+        x=lerp(x,(author.position.x+evaluator.position.x)/2+(horizontalRoom?detail*aspect*.17:0),spread);
+        y=lerp(y,author.position.y+.95-(horizontalRoom?0:detail*covered*.48)/Math.cos(elevation),spread);
+        z=lerp(z,author.position.z,spread);
+        shotHeight=lerp(shotHeight,detail,spread);
       }
       if(introShot?.cover){
         shotHeight=Math.max(15.8,19/aspect);
@@ -1107,12 +1206,12 @@
       const viewHeight=Math.exp(cameraPose.w);
       Object.assign(kit.camera,{x:cameraPose.x,y:cameraPose.y,z:cameraPose.z});
       Object.assign(kit.state,{viewH:viewHeight,fitW:0,fitTall:0});
-      canvas.style.opacity=joined?'1':String(lerp(.15+.85*Math.abs(side),1,Math.max(approach,deskFocus)));
+      canvas.style.opacity=joined?'1':String(lerp(.15+.85*Math.abs(side),1,Math.max(approach,deskFocus,spread)));
       const targetX=lerp(route.x,0,closeUp);
       const targetY=route.y+.75;
       aperture.set(.5+(targetX-kit.camera.x)/(viewHeight*aspect),
         .5+((targetY-kit.camera.y)*Math.cos(elevation)-(route.z-kit.camera.z)*Math.sin(elevation))/viewHeight,
-        perception(position,departurePhase,ending));
+        perception(position,departurePhase,ending)*(1-spread));
       // Keep term explanations clear of the active figure, including its cloud.
       const subject=active<0 || !evaluator.visible?author:evaluator;
       const feet=subject.position;
